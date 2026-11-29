@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-11-29T11:40:15.845553Z",
+  "syncedAt": "2026-11-29T11:45:17.128772Z",
   "orders": [
     {
       "dateTaken": "2026-10-21",
@@ -474,30 +474,6 @@
       "id": "47958d1d5341"
     },
     {
-      "dateTaken": "2026-11-22",
-      "requestedDates": "NEXT TRIP",
-      "takenBy": "DAVID",
-      "requestedBy": "",
-      "origin": "SOUTH FLORIDA",
-      "originFarm": "",
-      "originTrainer": "J D'ANGELO",
-      "originTrack": "PALM MEADOWS",
-      "destination": "KENTUCKY ",
-      "track": "",
-      "destinationTrainer": "",
-      "destinationFarm": "TODD MANOR",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "ALHAEBA",
-          "stallSpace": 3.0
-        }
-      ],
-      "stallSpace": 3.0,
-      "id": "7c86b7b71471"
-    },
-    {
       "dateTaken": "2026-11-23",
       "requestedDates": "AFTER 11/30",
       "takenBy": "LESLEY",
@@ -548,30 +524,6 @@
       ],
       "stallSpace": 1.5,
       "id": "1a40c6038666"
-    },
-    {
-      "dateTaken": "2026-11-23",
-      "requestedDates": "NEXT TRIP",
-      "takenBy": "DAVID",
-      "requestedBy": "",
-      "origin": "SOUTH FLORIDA",
-      "originFarm": "",
-      "originTrainer": "B CHAPMAN",
-      "originTrack": "PALM MEADOWS",
-      "destination": "KENTUCKY ",
-      "track": "",
-      "destinationTrainer": "",
-      "destinationFarm": "?",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "MR PEEKS",
-          "stallSpace": 1.5
-        }
-      ],
-      "stallSpace": 1.5,
-      "id": "1c0779b95ab2"
     },
     {
       "dateTaken": "2026-11-23",
@@ -790,12 +742,36 @@
       "drivers": "",
       "horses": [
         {
-          "name": null,
-          "stallSpace": null
+          "name": "REAGANS HONOR",
+          "stallSpace": 3.0
         }
       ],
-      "stallSpace": 0,
-      "id": "e0fa938d3f56"
+      "stallSpace": 3.0,
+      "id": "1c43413be55d"
+    },
+    {
+      "dateTaken": "2026-11-28",
+      "requestedDates": "NEXT TRIP",
+      "takenBy": "ALEXXIS",
+      "requestedBy": "",
+      "origin": "KENTUCKY ",
+      "originFarm": "EVADI FARM",
+      "originTrainer": "",
+      "originTrack": "",
+      "destination": "EAST COAST",
+      "track": "",
+      "destinationTrainer": "",
+      "destinationFarm": "THOMAS / HMANSHIP",
+      "tripDate": "",
+      "drivers": "",
+      "horses": [
+        {
+          "name": "BLONDIE",
+          "stallSpace": 1.5
+        }
+      ],
+      "stallSpace": 1.5,
+      "id": "6d83fbd87a0a"
     },
     {
       "id": "sp-2",
