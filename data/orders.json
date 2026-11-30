@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-11-30T19:10:21.844269Z",
+  "syncedAt": "2026-11-30T19:15:19.325737Z",
   "orders": [
     {
       "dateTaken": "2026-10-21",
@@ -450,30 +450,6 @@
       "id": "8adaf6852a9e"
     },
     {
-      "dateTaken": "2026-11-20",
-      "requestedDates": "WEEK OF 12/1",
-      "takenBy": "ALEXXIS",
-      "requestedBy": "",
-      "origin": "KENTUCKY ",
-      "originFarm": "MIACOMET",
-      "originTrainer": "",
-      "originTrack": "",
-      "destination": "OCALA",
-      "track": "",
-      "destinationTrainer": "J VILLAGOMEZ / PAUL SHARP",
-      "destinationFarm": "",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "5 HD",
-          "stallSpace": null
-        }
-      ],
-      "stallSpace": 0,
-      "id": "e7987b68603b"
-    },
-    {
       "dateTaken": "2026-11-22",
       "requestedDates": "NEXT TRIP",
       "takenBy": "SCOTT",
@@ -676,30 +652,6 @@
       ],
       "stallSpace": 6.0,
       "id": "d0c59db3ff68"
-    },
-    {
-      "dateTaken": "2026-11-24",
-      "requestedDates": "NEXT TRIP",
-      "takenBy": "SANDY",
-      "requestedBy": "",
-      "origin": "KENTUCKY ",
-      "originFarm": "",
-      "originTrainer": "M CASSE",
-      "originTrack": "CHURCHILL",
-      "destination": "OCALA",
-      "track": "",
-      "destinationTrainer": "",
-      "destinationFarm": "CASSE TC",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "VISSINO",
-          "stallSpace": 3.0
-        }
-      ],
-      "stallSpace": 3.0,
-      "id": "449c596b03c6"
     },
     {
       "dateTaken": "2026-11-24",
