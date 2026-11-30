@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-11-30T16:45:16.729178Z",
+  "syncedAt": "2026-11-30T16:50:19.668046Z",
   "orders": [
     {
       "dateTaken": "2026-10-21",
@@ -748,30 +748,6 @@
       ],
       "stallSpace": 3.0,
       "id": "0237a68da3c1"
-    },
-    {
-      "dateTaken": "2026-11-28",
-      "requestedDates": "MONDAY 11/30",
-      "takenBy": "HARRY",
-      "requestedBy": "",
-      "origin": "KENTUCKY ",
-      "originFarm": "",
-      "originTrainer": "C DEVAUX",
-      "originTrack": "KEENELAND",
-      "destination": "FAIRGROUNDS",
-      "track": "",
-      "destinationTrainer": "C DEVAUX",
-      "destinationFarm": "",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "REAGANS HONOR",
-          "stallSpace": 3.0
-        }
-      ],
-      "stallSpace": 3.0,
-      "id": "1c43413be55d"
     },
     {
       "dateTaken": "2026-11-28",
