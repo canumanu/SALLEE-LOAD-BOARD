@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-11-30T13:35:23.333501Z",
+  "syncedAt": "2026-11-30T13:40:25.096436Z",
   "orders": [
     {
       "dateTaken": "2026-10-21",
@@ -839,11 +839,11 @@
       "horses": [
         {
           "name": "BOSS' DEED",
-          "stallSpace": null
+          "stallSpace": 1.5
         }
       ],
-      "stallSpace": 0,
-      "id": "9dcdcb21fab5"
+      "stallSpace": 1.5,
+      "id": "56697c0882a1"
     },
     {
       "id": "sp-2",
