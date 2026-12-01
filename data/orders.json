@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-01T18:50:33.432264Z",
+  "syncedAt": "2026-12-01T18:55:16.762095Z",
   "orders": [
     {
       "dateTaken": "2026-10-21",
@@ -100,30 +100,6 @@
       ],
       "stallSpace": 3.0,
       "id": "c01e5270b02f"
-    },
-    {
-      "dateTaken": "2026-11-01",
-      "requestedDates": "ASAP",
-      "takenBy": "KAYLA",
-      "requestedBy": "HARRY",
-      "origin": "KENTUCKY ",
-      "originFarm": "",
-      "originTrainer": "C DEVAUX",
-      "originTrack": "KEENELAND",
-      "destination": "OCALA",
-      "track": "",
-      "destinationTrainer": "",
-      "destinationFarm": "EISAMAN ",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "HARMONIOUSLY",
-          "stallSpace": 3.0
-        }
-      ],
-      "stallSpace": 3.0,
-      "id": "e8430d8fcb22"
     },
     {
       "dateTaken": "2026-11-02",
@@ -248,34 +224,6 @@
       ],
       "stallSpace": 0,
       "id": "bad14f2ef846"
-    },
-    {
-      "dateTaken": "2026-11-16",
-      "requestedDates": "TUE 11/17",
-      "takenBy": "DAVID",
-      "requestedBy": "",
-      "origin": "SOUTH FLORIDA",
-      "originFarm": "",
-      "originTrainer": "B TESSORE",
-      "originTrack": "GULFSTREAM",
-      "destination": "EAST COAST",
-      "track": "BELMONT",
-      "destinationTrainer": "GEORGE",
-      "destinationFarm": "",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "TAP TO MISCHIEF",
-          "stallSpace": 3.0
-        },
-        {
-          "name": "CAMBER",
-          "stallSpace": null
-        }
-      ],
-      "stallSpace": 3.0,
-      "id": "484ec4e1371c"
     },
     {
       "dateTaken": "2026-11-17",
