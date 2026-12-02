@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-02T17:25:16.688301Z",
+  "syncedAt": "2026-12-02T17:30:30.336841Z",
   "orders": [
     {
       "dateTaken": "2026-10-21",
@@ -298,30 +298,6 @@
       "id": "b09da3780a02"
     },
     {
-      "dateTaken": "2026-11-18",
-      "requestedDates": "NEXT TRIP",
-      "takenBy": "KAYLA",
-      "requestedBy": "MICHELLE",
-      "origin": "KENTUCKY ",
-      "originFarm": "BROOKSTONE FARM",
-      "originTrainer": "",
-      "originTrack": "",
-      "destination": "OCALA",
-      "track": "",
-      "destinationTrainer": "",
-      "destinationFarm": "ARINDEL",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "COOKIE DOUGH 26",
-          "stallSpace": 3.0
-        }
-      ],
-      "stallSpace": 3.0,
-      "id": "3a4f48efb42b"
-    },
-    {
       "dateTaken": "2026-11-20",
       "requestedDates": "NEXT TRIP",
       "takenBy": "SANDY",
@@ -368,34 +344,6 @@
       ],
       "stallSpace": 1.5,
       "id": "47958d1d5341"
-    },
-    {
-      "dateTaken": "2026-11-23",
-      "requestedDates": "AFTER 11/30",
-      "takenBy": "LESLEY",
-      "requestedBy": "",
-      "origin": "KENTUCKY ",
-      "originFarm": "TAYLOR MADE",
-      "originTrainer": "",
-      "originTrack": "",
-      "destination": "OCALA",
-      "track": "",
-      "destinationTrainer": "",
-      "destinationFarm": "OCALA STUD",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "ARUBA 25",
-          "stallSpace": 6.0
-        },
-        {
-          "name": "KNIGHT OF THUNDER 25",
-          "stallSpace": null
-        }
-      ],
-      "stallSpace": 6.0,
-      "id": "63e294269792"
     },
     {
       "dateTaken": "2026-11-23",
@@ -472,82 +420,6 @@
       ],
       "stallSpace": 3.0,
       "id": "6c816c129d35"
-    },
-    {
-      "dateTaken": "2026-11-23",
-      "requestedDates": "WEEK OF 12/1",
-      "takenBy": "LESLEY",
-      "requestedBy": "",
-      "origin": "KENTUCKY ",
-      "originFarm": "DELL RIDGE",
-      "originTrainer": "",
-      "originTrack": "",
-      "destination": "OCALA",
-      "track": "",
-      "destinationTrainer": "",
-      "destinationFarm": "NIALL BRENNAN",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "TILLINGHAST",
-          "stallSpace": 3.0
-        }
-      ],
-      "stallSpace": 3.0,
-      "id": "ba5441346ed3"
-    },
-    {
-      "dateTaken": "2026-11-23",
-      "requestedDates": "WEEK OF 12/1",
-      "takenBy": "LESLEY",
-      "requestedBy": "CARRIE",
-      "origin": "KENTUCKY ",
-      "originFarm": "DARBY DAN",
-      "originTrainer": "",
-      "originTrack": "",
-      "destination": "OCALA",
-      "track": "",
-      "destinationTrainer": "",
-      "destinationFarm": "BRIDLEWOOD",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "MARY LOIS",
-          "stallSpace": 1.5
-        }
-      ],
-      "stallSpace": 1.5,
-      "id": "896c92007eb3"
-    },
-    {
-      "dateTaken": "2026-11-23",
-      "requestedDates": "NEXT AVAILABLE",
-      "takenBy": "ALEXXIS",
-      "requestedBy": "DON CHATLOS",
-      "origin": "KENTUCKY ",
-      "originFarm": "TAYLOR MADE",
-      "originTrainer": "",
-      "originTrack": "",
-      "destination": "OCALA",
-      "track": "",
-      "destinationTrainer": "",
-      "destinationFarm": "SUSAN MONTAYNE",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "BEYOND GRACE 25",
-          "stallSpace": 6.0
-        },
-        {
-          "name": "CONCRETE ROSE 25",
-          "stallSpace": null
-        }
-      ],
-      "stallSpace": 6.0,
-      "id": "d0c59db3ff68"
     },
     {
       "dateTaken": "2026-11-24",
@@ -644,30 +516,6 @@
       ],
       "stallSpace": 6.0,
       "id": "1d557fa954db"
-    },
-    {
-      "dateTaken": "2026-11-30",
-      "requestedDates": "THURS 12/3",
-      "takenBy": "LESLEY",
-      "requestedBy": "MATTHEW",
-      "origin": "KENTUCKY ",
-      "originFarm": "KISMET",
-      "originTrainer": "",
-      "originTrack": "",
-      "destination": "OCALA",
-      "track": "",
-      "destinationTrainer": "K KEEGAN",
-      "destinationFarm": "LUCAN BLOODSTOCK",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "PINK TWIST 25",
-          "stallSpace": 3.0
-        }
-      ],
-      "stallSpace": 3.0,
-      "id": "be8d76e9babc"
     },
     {
       "dateTaken": "2026-11-30",
