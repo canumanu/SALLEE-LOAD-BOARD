@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-02T14:05:17.752892Z",
+  "syncedAt": "2026-12-02T14:10:21.313347Z",
   "orders": [
     {
       "dateTaken": "2026-10-21",
@@ -248,30 +248,6 @@
       ],
       "stallSpace": 3.0,
       "id": "4af32ecf4060"
-    },
-    {
-      "dateTaken": "2026-11-17",
-      "requestedDates": "ASAP",
-      "takenBy": "LESLEY",
-      "requestedBy": "JOSE CAMEJO",
-      "origin": "KENTUCKY ",
-      "originFarm": "",
-      "originTrainer": "J CAMEJO",
-      "originTrack": "TURFWAY",
-      "destination": "FAIRGROUNDS",
-      "track": "",
-      "destinationTrainer": "J CAMEJO",
-      "destinationFarm": "",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "ARGAN",
-          "stallSpace": 1.5
-        }
-      ],
-      "stallSpace": 1.5,
-      "id": "33ad2877efd1"
     },
     {
       "dateTaken": "2026-11-17",
