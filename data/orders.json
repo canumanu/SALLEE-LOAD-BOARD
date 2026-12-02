@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-02T17:30:30.336841Z",
+  "syncedAt": "2026-12-02T17:35:16.266371Z",
   "orders": [
     {
       "dateTaken": "2026-10-21",
@@ -444,30 +444,6 @@
       ],
       "stallSpace": 1.5,
       "id": "837fdbe37969"
-    },
-    {
-      "dateTaken": "2026-11-25",
-      "requestedDates": "NEXT AVAILABLE",
-      "takenBy": "ALEXXIS",
-      "requestedBy": "ERIN",
-      "origin": "KENTUCKY ",
-      "originFarm": "BLUE DIAMOND",
-      "originTrainer": "",
-      "originTrack": "",
-      "destination": "OCALA",
-      "track": "",
-      "destinationTrainer": "",
-      "destinationFarm": "TOM MCCROCKLIN",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "1 HD",
-          "stallSpace": 3.0
-        }
-      ],
-      "stallSpace": 3.0,
-      "id": "0237a68da3c1"
     },
     {
       "dateTaken": "2026-11-28",
