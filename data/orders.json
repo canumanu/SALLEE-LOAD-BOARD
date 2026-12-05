@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-05T13:15:16.745081Z",
+  "syncedAt": "2026-12-05T13:20:17.543782Z",
   "orders": [
     {
       "dateTaken": "2026-10-21",
@@ -322,82 +322,6 @@
       "id": "8adaf6852a9e"
     },
     {
-      "dateTaken": "2026-11-23",
-      "requestedDates": "WEEK OF 12/1",
-      "takenBy": "LESLEY",
-      "requestedBy": "",
-      "origin": "KENTUCKY ",
-      "originFarm": "DELL RIDGE",
-      "originTrainer": "",
-      "originTrack": "",
-      "destination": "SOUTH FLORIDA",
-      "track": "PAYSON PARK",
-      "destinationTrainer": "C BROWN",
-      "destinationFarm": "",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "SHELZAWA",
-          "stallSpace": 6.0
-        },
-        {
-          "name": "HARUMI",
-          "stallSpace": null
-        }
-      ],
-      "stallSpace": 6.0,
-      "id": "26f895ceafb7"
-    },
-    {
-      "dateTaken": "2026-11-23",
-      "requestedDates": "WEEK OF 12/1",
-      "takenBy": "LESLEY",
-      "requestedBy": "",
-      "origin": "KENTUCKY ",
-      "originFarm": "DELL RIDGE",
-      "originTrainer": "",
-      "originTrack": "",
-      "destination": "SOUTH FLORIDA",
-      "track": "PMTC",
-      "destinationTrainer": "R MOTT",
-      "destinationFarm": "",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "PYGMALIAN",
-          "stallSpace": 3.0
-        }
-      ],
-      "stallSpace": 3.0,
-      "id": "6c816c129d35"
-    },
-    {
-      "dateTaken": "2026-11-24",
-      "requestedDates": "WEEK OF 12/1",
-      "takenBy": "LESLEY",
-      "requestedBy": "MARK",
-      "origin": "KENTUCKY ",
-      "originFarm": "MIACOMET",
-      "originTrainer": "",
-      "originTrack": "",
-      "destination": "SOUTH FLORIDA",
-      "track": "PAYSON PARK",
-      "destinationTrainer": "M CLEMENT",
-      "destinationFarm": "",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "HIDDEN ROSE",
-          "stallSpace": 1.5
-        }
-      ],
-      "stallSpace": 1.5,
-      "id": "837fdbe37969"
-    },
-    {
       "dateTaken": "2026-11-28",
       "requestedDates": "NEXT TRIP",
       "takenBy": "ALEXXIS",
@@ -420,30 +344,6 @@
       ],
       "stallSpace": 1.5,
       "id": "6d83fbd87a0a"
-    },
-    {
-      "dateTaken": "2026-11-28",
-      "requestedDates": "NEXT TRIP",
-      "takenBy": "ALEXXIS",
-      "requestedBy": "ANNA",
-      "origin": "KENTUCKY ",
-      "originFarm": "",
-      "originTrainer": "A NAVERETTE",
-      "originTrack": "SKYLIGHT ",
-      "destination": "SOUTH FLORIDA",
-      "track": "PALM MEADOWS",
-      "destinationTrainer": "?",
-      "destinationFarm": "",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "2 HD",
-          "stallSpace": 6.0
-        }
-      ],
-      "stallSpace": 6.0,
-      "id": "1d557fa954db"
     },
     {
       "dateTaken": "2026-11-30",
