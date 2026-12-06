@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-06T14:55:13.537626Z",
+  "syncedAt": "2026-12-06T15:00:24.606707Z",
   "orders": [
     {
       "dateTaken": "2026-10-21",
@@ -464,30 +464,6 @@
       ],
       "stallSpace": 3.0,
       "id": "187687634d0a"
-    },
-    {
-      "dateTaken": "2026-12-02",
-      "requestedDates": "NEXT TRIP",
-      "takenBy": "DAVID",
-      "requestedBy": "",
-      "origin": "KENTUCKY ",
-      "originFarm": "HIDDEN HILL FARM",
-      "originTrainer": "MKA EQUINE",
-      "originTrack": "FRANKFORT KY",
-      "destination": "OCALA",
-      "track": "",
-      "destinationTrainer": "S BUNCHER",
-      "destinationFarm": "",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "MAC",
-          "stallSpace": 1.5
-        }
-      ],
-      "stallSpace": 1.5,
-      "id": "6f724d4cd9d1"
     },
     {
       "dateTaken": "2026-12-02",
