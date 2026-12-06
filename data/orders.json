@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-06T12:30:19.633167Z",
+  "syncedAt": "2026-12-06T12:35:12.602918Z",
   "orders": [
     {
       "dateTaken": "2026-10-21",
@@ -395,30 +395,6 @@
     },
     {
       "dateTaken": "2026-12-01",
-      "requestedDates": "NEXT TRIP",
-      "takenBy": "LESLEY",
-      "requestedBy": "",
-      "origin": "KENTUCKY ",
-      "originFarm": "FOREST LANE",
-      "originTrainer": "",
-      "originTrack": "",
-      "destination": "SOUTH FLORIDA",
-      "track": "GULFSTREAM",
-      "destinationTrainer": "SHUG",
-      "destinationFarm": "",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "TBD",
-          "stallSpace": 3.0
-        }
-      ],
-      "stallSpace": 3.0,
-      "id": "8268bcd11022"
-    },
-    {
-      "dateTaken": "2026-12-01",
       "requestedDates": "BEFORE 12/15",
       "takenBy": "HARRY",
       "requestedBy": "",
@@ -684,30 +660,6 @@
       ],
       "stallSpace": 3.0,
       "id": "2887ad8556a3"
-    },
-    {
-      "dateTaken": "2026-12-04",
-      "requestedDates": "NEXT TRIP",
-      "takenBy": "VICKIE",
-      "requestedBy": "",
-      "origin": "KENTUCKY ",
-      "originFarm": "MIACOMET",
-      "originTrainer": "",
-      "originTrack": "",
-      "destination": "SOUTH FLORIDA",
-      "track": "PAYSON PARK",
-      "destinationTrainer": "M CLEMENT",
-      "destinationFarm": "",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "2 HD",
-          "stallSpace": 3.0
-        }
-      ],
-      "stallSpace": 3.0,
-      "id": "b4eef5cc0396"
     },
     {
       "dateTaken": "2026-12-04",
