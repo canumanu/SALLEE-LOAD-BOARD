@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-09T18:20:17.363724Z",
+  "syncedAt": "2026-12-09T18:25:14.905534Z",
   "orders": [
     {
       "dateTaken": "2026-10-21",
@@ -124,34 +124,6 @@
       ],
       "stallSpace": 6.0,
       "id": "595efea234ef"
-    },
-    {
-      "dateTaken": "2026-11-03",
-      "requestedDates": "BY END OF NOV",
-      "takenBy": "LESLIE ",
-      "requestedBy": "CATHERINE",
-      "origin": "EAST COAST ",
-      "originFarm": "NORTHVIEW STALLIONS MD",
-      "originTrainer": "",
-      "originTrack": "",
-      "destination": "OCALA",
-      "track": "",
-      "destinationTrainer": "",
-      "destinationFarm": "HARE HILL",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "YEARDLEY",
-          "stallSpace": 3.0
-        },
-        {
-          "name": "EMPRESS MONTEZ",
-          "stallSpace": null
-        }
-      ],
-      "stallSpace": 3.0,
-      "id": "76934d66c1c8"
     },
     {
       "dateTaken": "2026-11-04",
