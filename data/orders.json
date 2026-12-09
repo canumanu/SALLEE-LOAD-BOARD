@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-09T18:15:18.996812Z",
+  "syncedAt": "2026-12-09T18:20:17.363724Z",
   "orders": [
     {
       "dateTaken": "2026-10-21",
@@ -224,30 +224,6 @@
       ],
       "stallSpace": 3.0,
       "id": "4af32ecf4060"
-    },
-    {
-      "dateTaken": "2026-11-17",
-      "requestedDates": "NEXT TRIP",
-      "takenBy": "BEN",
-      "requestedBy": "DAVID",
-      "origin": "OCALA",
-      "originFarm": "OCALA STUD",
-      "originTrainer": "",
-      "originTrack": "",
-      "destination": "FAIRGROUNDS",
-      "track": "FAIRGROUNDS",
-      "destinationTrainer": "C DEVAUX",
-      "destinationFarm": "",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "ALONG 24",
-          "stallSpace": 3.0
-        }
-      ],
-      "stallSpace": 3.0,
-      "id": "c715ecf2e819"
     },
     {
       "dateTaken": "2026-11-17",
