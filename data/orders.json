@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-09T15:35:18.986472Z",
+  "syncedAt": "2026-12-09T15:40:21.359110Z",
   "orders": [
     {
       "dateTaken": "2026-10-21",
@@ -178,30 +178,6 @@
       "id": "faf33a5deafb"
     },
     {
-      "dateTaken": "2026-11-11",
-      "requestedDates": "11/17/26-11/23/26",
-      "takenBy": "DAVID",
-      "requestedBy": "RIMA",
-      "origin": "KENTUCKY ",
-      "originFarm": "KESMARC",
-      "originTrainer": "",
-      "originTrack": "",
-      "destination": "SOUTH FLORIDA",
-      "track": "",
-      "destinationTrainer": "",
-      "destinationFarm": "BEAUTY CENTRAL FARM",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "DUPLO",
-          "stallSpace": 3.0
-        }
-      ],
-      "stallSpace": 3.0,
-      "id": "73c016070425"
-    },
-    {
       "dateTaken": "2026-11-12",
       "requestedDates": "11/22/26 OR 11/23/26",
       "takenBy": "DAVID",
@@ -371,30 +347,6 @@
     },
     {
       "dateTaken": "2026-12-02",
-      "requestedDates": "WEEK OF 12/7",
-      "takenBy": "LESLEY",
-      "requestedBy": "MARK",
-      "origin": "KENTUCKY ",
-      "originFarm": "MIACOMET",
-      "originTrainer": "",
-      "originTrack": "",
-      "destination": "OCALA",
-      "track": "",
-      "destinationTrainer": "P SHARP",
-      "destinationFarm": "",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "ANAIS 25",
-          "stallSpace": 1.5
-        }
-      ],
-      "stallSpace": 1.5,
-      "id": "96b77b682f9b"
-    },
-    {
-      "dateTaken": "2026-12-02",
       "requestedDates": "AFTER 12/10",
       "takenBy": "LESLEY",
       "requestedBy": "KELLY",
@@ -514,106 +466,6 @@
       "id": "a51d3255ce66"
     },
     {
-      "dateTaken": "2026-12-02",
-      "requestedDates": "NEXT AVAILABLE",
-      "takenBy": "ALEXXIS",
-      "requestedBy": "KIM",
-      "origin": "KENTUCKY ",
-      "originFarm": "MILL RIDGE",
-      "originTrainer": "",
-      "originTrack": "",
-      "destination": "OCALA",
-      "track": "",
-      "destinationTrainer": "",
-      "destinationFarm": "TRISTAN DEMERIC",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "STORMY WELCOME 25",
-          "stallSpace": 3.0
-        }
-      ],
-      "stallSpace": 3.0,
-      "id": "82f5ecb48f8b"
-    },
-    {
-      "dateTaken": "2026-12-02",
-      "requestedDates": "AFTER 12/8",
-      "takenBy": "ALEXXIS",
-      "requestedBy": "BRITTANY",
-      "origin": "KENTUCKY ",
-      "originFarm": "DELL RIDGE",
-      "originTrainer": "",
-      "originTrack": "",
-      "destination": "OCALA",
-      "track": "",
-      "destinationTrainer": "",
-      "destinationFarm": "STONESTREET SOUTH",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "REVENUE STRING",
-          "stallSpace": 6.0
-        },
-        {
-          "name": "CAPITAL PARTNER",
-          "stallSpace": null
-        }
-      ],
-      "stallSpace": 6.0,
-      "id": "0320ba12d6ab"
-    },
-    {
-      "dateTaken": "2026-12-02",
-      "requestedDates": "NEXT AVAILABLE",
-      "takenBy": "ALEXXIS",
-      "requestedBy": "BRITTANY",
-      "origin": "KENTUCKY ",
-      "originFarm": "DELL RIDGE",
-      "originTrainer": "",
-      "originTrack": "",
-      "destination": "OCALA",
-      "track": "",
-      "destinationTrainer": "",
-      "destinationFarm": "BRIDLEWOOD",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "ARDADSLOSTTHEPLOT",
-          "stallSpace": 3.0
-        }
-      ],
-      "stallSpace": 3.0,
-      "id": "2887ad8556a3"
-    },
-    {
-      "dateTaken": "2026-12-04",
-      "requestedDates": "READY 11/6/26",
-      "takenBy": "VICKIE",
-      "requestedBy": "KIM",
-      "origin": "KENTUCKY ",
-      "originFarm": "MILL RIDGE",
-      "originTrainer": "",
-      "originTrack": "",
-      "destination": "KENTUCKY ",
-      "track": "",
-      "destinationTrainer": "",
-      "destinationFarm": "TRISTAN DEMERIC",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "SMITHS POINT 25",
-          "stallSpace": 3.0
-        }
-      ],
-      "stallSpace": 3.0,
-      "id": "c8fae12810a2"
-    },
-    {
       "dateTaken": "2026-12-05",
       "requestedDates": "WEDNESDAY 12/9/26",
       "takenBy": "HARRY",
@@ -636,30 +488,6 @@
       ],
       "stallSpace": 3.0,
       "id": "6d2bff608cc8"
-    },
-    {
-      "dateTaken": "2026-12-07",
-      "requestedDates": "THURSDAY 12/10/26",
-      "takenBy": "HARRY",
-      "requestedBy": "",
-      "origin": "KENTUCKY ",
-      "originFarm": "",
-      "originTrainer": "R ARNOLD",
-      "originTrack": "KEENELAND",
-      "destination": "OCALA",
-      "track": "",
-      "destinationTrainer": "",
-      "destinationFarm": "WAVERTREE",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "CATCH HOUND",
-          "stallSpace": 1.5
-        }
-      ],
-      "stallSpace": 1.5,
-      "id": "1a22185ed08e"
     },
     {
       "dateTaken": "2026-12-07",
@@ -755,30 +583,6 @@
       "horses": [
         {
           "name": "?",
-          "stallSpace": 1.5
-        }
-      ],
-      "stallSpace": 1.5,
-      "id": "7c0f4a264b14"
-    },
-    {
-      "dateTaken": "2026-12-08",
-      "requestedDates": "THURSDAY 12/10/26",
-      "takenBy": "SCOTT",
-      "requestedBy": "",
-      "origin": "KENTUCKY ",
-      "originFarm": "",
-      "originTrainer": "",
-      "originTrack": "LA CROIX TC",
-      "destination": "FAIRGROUNDS",
-      "track": "FAIRGROUNDS",
-      "destinationTrainer": "G FORSTER",
-      "destinationFarm": "",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "NIGEL",
           "stallSpace": 1.5
         }
       ],
