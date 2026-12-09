@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-09T15:40:21.359110Z",
+  "syncedAt": "2026-12-09T15:45:20.120349Z",
   "orders": [
     {
       "dateTaken": "2026-10-21",
@@ -347,30 +347,6 @@
     },
     {
       "dateTaken": "2026-12-02",
-      "requestedDates": "AFTER 12/10",
-      "takenBy": "LESLEY",
-      "requestedBy": "KELLY",
-      "origin": "KENTUCKY ",
-      "originFarm": "HIDDEN BROOK",
-      "originTrainer": "",
-      "originTrack": "",
-      "destination": "SOUTH FLORIDA",
-      "track": "PALM MEADOWS",
-      "destinationTrainer": "B LYNCH",
-      "destinationFarm": "",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "STORMS WAKE",
-          "stallSpace": 3.0
-        }
-      ],
-      "stallSpace": 3.0,
-      "id": "187687634d0a"
-    },
-    {
-      "dateTaken": "2026-12-02",
       "requestedDates": "WEEK OF 12/7",
       "takenBy": "BEN",
       "requestedBy": "",
@@ -520,30 +496,6 @@
     {
       "dateTaken": "2026-12-07",
       "requestedDates": "NEXT AVAILABLE",
-      "takenBy": "HARRY",
-      "requestedBy": "MADDY OLVER",
-      "origin": "KENTUCKY ",
-      "originFarm": "BUCK POND",
-      "originTrainer": "",
-      "originTrack": "",
-      "destination": "FAIRGROUNDS",
-      "track": "FAIRGROUNDS",
-      "destinationTrainer": "K LAROSE",
-      "destinationFarm": "",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "REQUESTED 24",
-          "stallSpace": 1.5
-        }
-      ],
-      "stallSpace": 1.5,
-      "id": "ddac8a36d14f"
-    },
-    {
-      "dateTaken": "2026-12-07",
-      "requestedDates": "NEXT AVAILABLE",
       "takenBy": "LESLIE ",
       "requestedBy": "FORREST",
       "origin": "OCALA",
@@ -636,30 +588,6 @@
       ],
       "stallSpace": 3.0,
       "id": "b482b5bf2c15"
-    },
-    {
-      "dateTaken": "2026-12-08",
-      "requestedDates": "READY 11/6/26",
-      "takenBy": "KAYLA",
-      "requestedBy": "MELANIE",
-      "origin": "KENTUCKY ",
-      "originFarm": "STONE COLUMN",
-      "originTrainer": "",
-      "originTrack": "",
-      "destination": "OCALA",
-      "track": "",
-      "destinationTrainer": "",
-      "destinationFarm": "JIMMY BALLINGER",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "ANGELICA",
-          "stallSpace": 3.0
-        }
-      ],
-      "stallSpace": 3.0,
-      "id": "fc0237d49ca1"
     },
     {
       "dateTaken": "2026-12-08",
@@ -808,30 +736,6 @@
       ],
       "stallSpace": 0,
       "id": "0847bae9deaf"
-    },
-    {
-      "dateTaken": "2026-12-09",
-      "requestedDates": "NEXT TRIP",
-      "takenBy": "LESLEY",
-      "requestedBy": "",
-      "origin": "KENTUCKY ",
-      "originFarm": "MARBLE HILL",
-      "originTrainer": "",
-      "originTrack": "",
-      "destination": "OCALA",
-      "track": "",
-      "destinationTrainer": "",
-      "destinationFarm": "KARL KEEGAN",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "FIERY LADY 25",
-          "stallSpace": 3.0
-        }
-      ],
-      "stallSpace": 3.0,
-      "id": "073594f3912a"
     },
     {
       "id": "sp-2",
