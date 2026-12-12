@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-12T14:15:17.178863Z",
+  "syncedAt": "2026-12-12T14:20:14.914641Z",
   "orders": [
     {
       "dateTaken": "2026-10-21",
@@ -491,30 +491,6 @@
     },
     {
       "dateTaken": "2026-12-08",
-      "requestedDates": "ASAP",
-      "takenBy": "HARRY",
-      "requestedBy": "",
-      "origin": "KENTUCKY ",
-      "originFarm": "",
-      "originTrainer": "R ARNOLD",
-      "originTrack": "KEENELAND",
-      "destination": "SOUTH FLORIDA",
-      "track": "PALM MEADOWS",
-      "destinationTrainer": "R ARNOLD",
-      "destinationFarm": "",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "FOLLOW YOUR HEART",
-          "stallSpace": 3.0
-        }
-      ],
-      "stallSpace": 3.0,
-      "id": "b482b5bf2c15"
-    },
-    {
-      "dateTaken": "2026-12-08",
       "requestedDates": "DECEMBER 13-16TH",
       "takenBy": "LESLIE ",
       "requestedBy": "KRISTIN STEIN",
@@ -636,30 +612,6 @@
       ],
       "stallSpace": 0,
       "id": "0848fe6f9668"
-    },
-    {
-      "dateTaken": "2026-12-09",
-      "requestedDates": "NEXT TRIP",
-      "takenBy": "DAVID",
-      "requestedBy": "",
-      "origin": "EAST COAST ",
-      "originFarm": "LINDY FARM",
-      "originTrainer": "",
-      "originTrack": "",
-      "destination": "KENTUCKY ",
-      "track": "",
-      "destinationTrainer": "",
-      "destinationFarm": "DELL RIDGE",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "MONOMOY MIST",
-          "stallSpace": 3.0
-        }
-      ],
-      "stallSpace": 3.0,
-      "id": "6f5533f7d649"
     },
     {
       "dateTaken": "2026-12-09",
