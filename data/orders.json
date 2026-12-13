@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-13T13:40:19.177075Z",
+  "syncedAt": "2026-12-13T13:45:16.486910Z",
   "orders": [
     {
       "dateTaken": "2026-10-21",
@@ -728,30 +728,6 @@
       ],
       "stallSpace": 1.5,
       "id": "9dfe8b72e670"
-    },
-    {
-      "dateTaken": "2026-12-10",
-      "requestedDates": "NEXT TRIP",
-      "takenBy": "HARRY",
-      "requestedBy": "",
-      "origin": "KENTUCKY ",
-      "originFarm": "",
-      "originTrainer": "C MURPHY",
-      "originTrack": "TTC",
-      "destination": "EAST COAST",
-      "track": "BELMONT",
-      "destinationTrainer": "B COX",
-      "destinationFarm": "",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "BOURBON MEMORY",
-          "stallSpace": 3.0
-        }
-      ],
-      "stallSpace": 3.0,
-      "id": "8a8a554f7c2a"
     },
     {
       "dateTaken": "2026-12-10",
