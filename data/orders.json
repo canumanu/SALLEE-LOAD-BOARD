@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-13T17:35:14.893714Z",
+  "syncedAt": "2026-12-13T17:40:17.672766Z",
   "orders": [
     {
       "dateTaken": "2026-10-21",
@@ -704,30 +704,6 @@
       ],
       "stallSpace": 3.0,
       "id": "ec575d95846a"
-    },
-    {
-      "dateTaken": "2026-12-10",
-      "requestedDates": "TUESDAY 12/15",
-      "takenBy": "DAVID",
-      "requestedBy": "",
-      "origin": "SOUTH FLORIDA",
-      "originFarm": "",
-      "originTrainer": "W BECKMAN",
-      "originTrack": "PAYSON",
-      "destination": "KENTUCKY ",
-      "track": "",
-      "destinationTrainer": "",
-      "destinationFarm": "HAGYARD CLINIC",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "CARMEL COAST",
-          "stallSpace": 1.5
-        }
-      ],
-      "stallSpace": 1.5,
-      "id": "9dfe8b72e670"
     },
     {
       "dateTaken": "2026-12-10",
