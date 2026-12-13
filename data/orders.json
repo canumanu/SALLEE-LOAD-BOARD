@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-13T14:20:18.514495Z",
+  "syncedAt": "2026-12-13T14:25:17.166087Z",
   "orders": [
     {
       "dateTaken": "2026-10-21",
@@ -804,30 +804,6 @@
       ],
       "stallSpace": 3.0,
       "id": "75118f6d9e84"
-    },
-    {
-      "dateTaken": "2026-12-11",
-      "requestedDates": "SUNDAY 12/13",
-      "takenBy": "HARRY",
-      "requestedBy": "",
-      "origin": "SOUTH FLORIDA",
-      "originFarm": "",
-      "originTrainer": "?",
-      "originTrack": "GULFSTREAM",
-      "destination": "EAST COAST",
-      "track": "BELMONT",
-      "destinationTrainer": "A DEVAUX",
-      "destinationFarm": "",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "MISS MAGICAL",
-          "stallSpace": 3.0
-        }
-      ],
-      "stallSpace": 3.0,
-      "id": "71f1ee375385"
     },
     {
       "dateTaken": "2026-12-12",
