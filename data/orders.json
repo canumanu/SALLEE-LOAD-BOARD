@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-14T19:00:25.188654Z",
+  "syncedAt": "2026-12-14T19:05:15.926183Z",
   "orders": [
     {
       "dateTaken": "2026-10-21",
@@ -244,30 +244,6 @@
       ],
       "stallSpace": 6.0,
       "id": "8adaf6852a9e"
-    },
-    {
-      "dateTaken": "2026-11-28",
-      "requestedDates": "NEXT TRIP",
-      "takenBy": "ALEXXIS",
-      "requestedBy": "",
-      "origin": "KENTUCKY ",
-      "originFarm": "EVADI FARM",
-      "originTrainer": "",
-      "originTrack": "",
-      "destination": "EAST COAST",
-      "track": "",
-      "destinationTrainer": "",
-      "destinationFarm": "THOMAS / HMANSHIP",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "BLONDIE",
-          "stallSpace": 1.5
-        }
-      ],
-      "stallSpace": 1.5,
-      "id": "6d83fbd87a0a"
     },
     {
       "dateTaken": "2026-12-02",
@@ -1016,6 +992,30 @@
       ],
       "stallSpace": 1.5,
       "id": "aa8aa4ff5b08"
+    },
+    {
+      "dateTaken": "2026-12-14",
+      "requestedDates": "JANUARY 11TH, 2027",
+      "takenBy": "ALEXXIS",
+      "requestedBy": "",
+      "origin": "KENTUCKY ",
+      "originFarm": "OLIVE HILL SPORT HORSES",
+      "originTrainer": "",
+      "originTrack": "",
+      "destination": "OCALA",
+      "track": "",
+      "destinationTrainer": "",
+      "destinationFarm": "WEC OCALA",
+      "tripDate": "",
+      "drivers": "",
+      "horses": [
+        {
+          "name": "1 HD",
+          "stallSpace": null
+        }
+      ],
+      "stallSpace": 0,
+      "id": "84e95ec925c8"
     },
     {
       "id": "sp-2",
