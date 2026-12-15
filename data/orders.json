@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-15T13:20:26.644196Z",
+  "syncedAt": "2026-12-15T13:25:15.413864Z",
   "orders": [
     {
       "dateTaken": "2026-10-21",
@@ -342,30 +342,6 @@
       "id": "a51d3255ce66"
     },
     {
-      "dateTaken": "2026-12-06",
-      "requestedDates": "TUESDAY 12/15",
-      "takenBy": "MANU",
-      "requestedBy": "",
-      "origin": "KENTUCKY ",
-      "originFarm": "",
-      "originTrainer": "J GARAFALO",
-      "originTrack": "TURFWAY",
-      "destination": "SOUTH FLORIDA",
-      "track": "GULFSTREAM",
-      "destinationTrainer": "J GARAFALO",
-      "destinationFarm": "",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "OKIRO",
-          "stallSpace": 3.0
-        }
-      ],
-      "stallSpace": 3.0,
-      "id": "426dd46de495"
-    },
-    {
       "dateTaken": "2026-12-07",
       "requestedDates": "NEXT AVAILABLE",
       "takenBy": "LESLIE ",
@@ -538,30 +514,6 @@
       "id": "0848fe6f9668"
     },
     {
-      "dateTaken": "2026-12-09",
-      "requestedDates": "TUESDAY 12/15",
-      "takenBy": "ALEXXIS",
-      "requestedBy": "",
-      "origin": "KENTUCKY ",
-      "originFarm": "",
-      "originTrainer": "A NAVARETTE",
-      "originTrack": "SKYLIGHT",
-      "destination": "SOUTH FLORIDA",
-      "track": "PALM MEADOWS",
-      "destinationTrainer": "B LYNCH",
-      "destinationFarm": "",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "3 HD",
-          "stallSpace": null
-        }
-      ],
-      "stallSpace": 0,
-      "id": "778dd3ec4353"
-    },
-    {
       "dateTaken": "2026-12-10",
       "requestedDates": "AFTER 12/14",
       "takenBy": "DAVID",
@@ -686,30 +638,6 @@
       "id": "6b88cc135d29"
     },
     {
-      "dateTaken": "2026-12-11",
-      "requestedDates": "TUESDAY 12/15",
-      "takenBy": "LESLEY",
-      "requestedBy": "",
-      "origin": "KENTUCKY ",
-      "originFarm": "",
-      "originTrainer": "",
-      "originTrack": "KESMARC",
-      "destination": "SOUTH FLORIDA",
-      "track": "",
-      "destinationTrainer": "",
-      "destinationFarm": "WELLINGTON",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "COMIUS",
-          "stallSpace": 3.0
-        }
-      ],
-      "stallSpace": 3.0,
-      "id": "75118f6d9e84"
-    },
-    {
       "dateTaken": "2026-12-12",
       "requestedDates": "TUESDAY 12/15",
       "takenBy": "MANU",
@@ -732,30 +660,6 @@
       ],
       "stallSpace": 3.0,
       "id": "e53719b04e36"
-    },
-    {
-      "dateTaken": "2026-12-12",
-      "requestedDates": "TUESDAY 12/15",
-      "takenBy": "MANU",
-      "requestedBy": "",
-      "origin": "KENTUCKY ",
-      "originFarm": "MIACOMET",
-      "originTrainer": "",
-      "originTrack": "",
-      "destination": "SOUTH FLORIDA",
-      "track": "PAYSON PARK",
-      "destinationTrainer": "M CLEMENT",
-      "destinationFarm": "",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "ROYAL CHAPEL",
-          "stallSpace": 1.5
-        }
-      ],
-      "stallSpace": 1.5,
-      "id": "1c07733de492"
     },
     {
       "dateTaken": "2026-12-12",
@@ -868,30 +772,6 @@
       ],
       "stallSpace": 3.0,
       "id": "9bbf73755269"
-    },
-    {
-      "dateTaken": "2026-12-13",
-      "requestedDates": "TUESDAY 12/15",
-      "takenBy": "HARRY",
-      "requestedBy": "",
-      "origin": "KENTUCKY ",
-      "originFarm": "",
-      "originTrainer": "R BRISSET",
-      "originTrack": "TURFWAY",
-      "destination": "SOUTH FLORIDA",
-      "track": "PALM MEADOWS",
-      "destinationTrainer": "R BRISSET",
-      "destinationFarm": "",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "QUADRUPLE",
-          "stallSpace": 3.0
-        }
-      ],
-      "stallSpace": 3.0,
-      "id": "c09b5789b7bf"
     },
     {
       "dateTaken": "2026-12-14",
