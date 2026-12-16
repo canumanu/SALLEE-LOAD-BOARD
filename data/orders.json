@@ -1,34 +1,6 @@
 {
-  "syncedAt": "2026-12-16T14:20:17.916888Z",
+  "syncedAt": "2026-12-16T14:25:21.095474Z",
   "orders": [
-    {
-      "dateTaken": "2026-10-21",
-      "requestedDates": "NEXT AVAILABLE",
-      "takenBy": "SANDY",
-      "requestedBy": "",
-      "origin": "KENTUCKY ",
-      "originFarm": "",
-      "originTrainer": "M CASSE",
-      "originTrack": "CHURCHILL",
-      "destination": "OCALA",
-      "track": "",
-      "destinationTrainer": "",
-      "destinationFarm": "CASSE TC",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "SUGAR TIME",
-          "stallSpace": 6.0
-        },
-        {
-          "name": "AEGEAN",
-          "stallSpace": null
-        }
-      ],
-      "stallSpace": 6.0,
-      "id": "78bcc9c7c570"
-    },
     {
       "dateTaken": "2026-10-29",
       "requestedDates": "11/2/2026-MID WEEK",
