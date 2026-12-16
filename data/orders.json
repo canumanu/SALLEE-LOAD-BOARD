@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-16T13:50:19.088171Z",
+  "syncedAt": "2026-12-16T13:55:22.849843Z",
   "orders": [
     {
       "dateTaken": "2026-10-21",
@@ -100,30 +100,6 @@
       ],
       "stallSpace": 6.0,
       "id": "595efea234ef"
-    },
-    {
-      "dateTaken": "2026-11-12",
-      "requestedDates": "11/22/26 OR 11/23/26",
-      "takenBy": "DAVID",
-      "requestedBy": "",
-      "origin": "SOUTH FLORIDA",
-      "originFarm": "",
-      "originTrainer": "B CHAPMAN",
-      "originTrack": "PALM MEADOWS",
-      "destination": "EAST COAST",
-      "track": "BELMONT",
-      "destinationTrainer": "B CHAPMAN",
-      "destinationFarm": "",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "2 HD",
-          "stallSpace": null
-        }
-      ],
-      "stallSpace": 0,
-      "id": "bad14f2ef846"
     },
     {
       "dateTaken": "2026-11-17",
@@ -414,30 +390,6 @@
       "id": "a615dc37f6bd"
     },
     {
-      "dateTaken": "2026-12-10",
-      "requestedDates": "NEXT TRIP",
-      "takenBy": "SCOTT H",
-      "requestedBy": "",
-      "origin": "OAKLAWN",
-      "originFarm": "",
-      "originTrainer": "M CASSE",
-      "originTrack": "",
-      "destination": "KENTUCKY ",
-      "track": "",
-      "destinationTrainer": "",
-      "destinationFarm": "SHADOWLAWN",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "1 HD",
-          "stallSpace": 3.0
-        }
-      ],
-      "stallSpace": 3.0,
-      "id": "ec575d95846a"
-    },
-    {
       "dateTaken": "2026-12-14",
       "requestedDates": "NEXT TRIP",
       "takenBy": "SANDY",
@@ -560,54 +512,6 @@
       ],
       "stallSpace": 0,
       "id": "84e95ec925c8"
-    },
-    {
-      "dateTaken": "2026-12-15",
-      "requestedDates": "NEXT TRIP",
-      "takenBy": "LESLIE ",
-      "requestedBy": "MELISSA",
-      "origin": "KENTUCKY ",
-      "originFarm": "KATIE RICH",
-      "originTrainer": "",
-      "originTrack": "",
-      "destination": "OCALA",
-      "track": "",
-      "destinationTrainer": "",
-      "destinationFarm": "YG FARM",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "1 HD",
-          "stallSpace": 1.5
-        }
-      ],
-      "stallSpace": 1.5,
-      "id": "a64a5b4fe927"
-    },
-    {
-      "dateTaken": "2026-12-15",
-      "requestedDates": "BY THIS WEEK",
-      "takenBy": "LESLIE ",
-      "requestedBy": "MELISSA",
-      "origin": "KENTUCKY ",
-      "originFarm": "LAS MERCEDES FARM",
-      "originTrainer": "",
-      "originTrack": "",
-      "destination": "OCALA",
-      "track": "",
-      "destinationTrainer": "",
-      "destinationFarm": "YG FARM",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "1 HD",
-          "stallSpace": 1.5
-        }
-      ],
-      "stallSpace": 1.5,
-      "id": "a64a5b4fe927"
     },
     {
       "dateTaken": "2026-12-15",
