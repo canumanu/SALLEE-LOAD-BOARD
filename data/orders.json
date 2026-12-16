@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-16T13:55:22.849843Z",
+  "syncedAt": "2026-12-16T14:00:21.801693Z",
   "orders": [
     {
       "dateTaken": "2026-10-21",
@@ -271,30 +271,6 @@
     },
     {
       "dateTaken": "2026-12-08",
-      "requestedDates": "EARLY NEXT WEEK",
-      "takenBy": "LESLIE ",
-      "requestedBy": "RICK",
-      "origin": "EAST COAST ",
-      "originFarm": "",
-      "originTrainer": "R SILLAMAN",
-      "originTrack": "LAUREL",
-      "destination": "TAMPA",
-      "track": "TAMPA BAY ",
-      "destinationTrainer": "R SILLAMAN",
-      "destinationFarm": "",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "2-3 HD",
-          "stallSpace": null
-        }
-      ],
-      "stallSpace": 0,
-      "id": "24066da0f483"
-    },
-    {
-      "dateTaken": "2026-12-08",
       "requestedDates": "JANUARY 11TH 2027",
       "takenBy": "LESLIE ",
       "requestedBy": "MICHELLE",
@@ -358,7 +334,7 @@
       "drivers": "",
       "horses": [
         {
-          "name": "1 HD",
+          "name": "THOMAS",
           "stallSpace": 1.5
         }
       ],
