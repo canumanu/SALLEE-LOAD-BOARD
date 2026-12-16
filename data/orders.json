@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-16T20:30:23.592795Z",
+  "syncedAt": "2026-12-16T20:35:15.571145Z",
   "orders": [
     {
       "dateTaken": "2026-11-17",
@@ -94,11 +94,7 @@
           "stallSpace": null
         },
         {
-          "name": "BUZZ WORD",
-          "stallSpace": null
-        },
-        {
-          "name": "MAYBE ONE MORE",
+          "name": "BUZZ WORD (MAYBE ONE MORE)",
           "stallSpace": null
         }
       ],
@@ -224,30 +220,6 @@
       ],
       "stallSpace": 1.5,
       "id": "a615dc37f6bd"
-    },
-    {
-      "dateTaken": "2026-12-10",
-      "requestedDates": "NEXT TRIP",
-      "takenBy": "SCOTT H",
-      "requestedBy": "",
-      "origin": "OAKLAWN",
-      "originFarm": "",
-      "originTrainer": "M CASSE",
-      "originTrack": "",
-      "destination": "KENTUCKY ",
-      "track": "",
-      "destinationTrainer": "",
-      "destinationFarm": "SHADOWLAWN",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "1 HD",
-          "stallSpace": 3.0
-        }
-      ],
-      "stallSpace": 3.0,
-      "id": "ec575d95846a"
     },
     {
       "dateTaken": "2026-12-14",
