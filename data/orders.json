@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-16T14:00:21.801693Z",
+  "syncedAt": "2026-12-16T14:05:15.886270Z",
   "orders": [
     {
       "dateTaken": "2026-10-21",
@@ -151,30 +151,6 @@
     },
     {
       "dateTaken": "2026-12-02",
-      "requestedDates": "WEEK OF 12/7",
-      "takenBy": "BEN",
-      "requestedBy": "",
-      "origin": "OCALA",
-      "originFarm": "HIDDEN BROOK",
-      "originTrainer": "",
-      "originTrack": "",
-      "destination": "EAST COAST",
-      "track": "BELMONT",
-      "destinationTrainer": "R ATRAS",
-      "destinationFarm": "",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "TBD",
-          "stallSpace": 3.0
-        }
-      ],
-      "stallSpace": 3.0,
-      "id": "2fb62e950837"
-    },
-    {
-      "dateTaken": "2026-12-02",
       "requestedDates": "2027-01-08",
       "takenBy": "BEN",
       "requestedBy": "",
@@ -220,30 +196,6 @@
       ],
       "stallSpace": 3.0,
       "id": "a51d3255ce66"
-    },
-    {
-      "dateTaken": "2026-12-07",
-      "requestedDates": "NEXT AVAILABLE",
-      "takenBy": "LESLIE ",
-      "requestedBy": "FORREST",
-      "origin": "OCALA",
-      "originFarm": "F WOODARD",
-      "originTrainer": "",
-      "originTrack": "",
-      "destination": "EAST COAST",
-      "track": "BELMONT",
-      "destinationTrainer": "?",
-      "destinationFarm": "",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "2 HD",
-          "stallSpace": 6.0
-        }
-      ],
-      "stallSpace": 6.0,
-      "id": "64aae3215a19"
     },
     {
       "dateTaken": "2026-12-08",
@@ -364,6 +316,30 @@
       ],
       "stallSpace": 1.5,
       "id": "a615dc37f6bd"
+    },
+    {
+      "dateTaken": "2026-12-10",
+      "requestedDates": "NEXT TRIP",
+      "takenBy": "SCOTT H",
+      "requestedBy": "",
+      "origin": "OAKLAWN",
+      "originFarm": "",
+      "originTrainer": "M CASSE",
+      "originTrack": "",
+      "destination": "KENTUCKY ",
+      "track": "",
+      "destinationTrainer": "",
+      "destinationFarm": "SHADOWLAWN",
+      "tripDate": "",
+      "drivers": "",
+      "horses": [
+        {
+          "name": "1 HD",
+          "stallSpace": 3.0
+        }
+      ],
+      "stallSpace": 3.0,
+      "id": "ec575d95846a"
     },
     {
       "dateTaken": "2026-12-14",
