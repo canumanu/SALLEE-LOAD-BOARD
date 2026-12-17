@@ -1264,8 +1264,24 @@ function mergeAppOrders(spreadsheetOrders, appOrders) {
 // permissions problem happens, the alert actually says so. Falls back to
 // the generic fallback text for anything that doesn't look like a Graph
 // response (a real dropped connection, CORS, etc).
+// Pulls SharePoint's own message out of a Graph error ("Field 'X' is read-only", ...).
+function sharePointReason(err) {
+  const m = String((err && err.message) || "");
+  const i = m.indexOf("{");
+  if (i < 0) return "";
+  try {
+    const j = JSON.parse(m.slice(i));
+    return (j && j.error && j.error.message) || "";
+  } catch {
+    return "";
+  }
+}
+
 function describeGraphError(err, fallback) {
   if (!err) return `${fallback}.`;
+  if (err.status === 403 && /read-only|readonly/i.test(sharePointReason(err))) {
+    return `${fallback}. SharePoint said: ${sharePointReason(err)}`;
+  }
   if (err.status === 403) {
     return (
       "You don't have permission to make this change on the Load Orders list — ask your dispatch admin for " +
@@ -1568,7 +1584,9 @@ export default function SalleeLoadBoard({ demoMode = true, account = null, onSig
   }
 
   function describeLoadsError(err, fallback) {
-    if (err && err.status === 403) return `${fallback}: you don't have edit access to the Built Loads list — ask your dispatch admin.`;
+    const sp = sharePointReason(err);
+    if (err && err.status === 403 && !/read-only|readonly/i.test(sp)) return `${fallback}: you don't have edit access to the Built Loads list — ask your dispatch admin.${sp ? ` (SharePoint said: ${sp})` : ""}`;
+    if (sp) return `${fallback}. SharePoint said: ${sp}`;
     return `${fallback}${err && err.message ? ` (${String(err.message).slice(0, 160)})` : ""}.`;
   }
 
