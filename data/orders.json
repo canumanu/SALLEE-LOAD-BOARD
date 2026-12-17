@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-17T15:30:19.201065Z",
+  "syncedAt": "2026-12-17T15:35:38.918112Z",
   "orders": [
     {
       "dateTaken": "2026-11-17",
@@ -392,30 +392,6 @@
       ],
       "stallSpace": 9.0,
       "id": "29c03a7280e5"
-    },
-    {
-      "dateTaken": "2026-12-16",
-      "requestedDates": "THURSDAY 12/16",
-      "takenBy": "ALEXXIS",
-      "requestedBy": "",
-      "origin": "KENTUCKY ",
-      "originFarm": "DELL RIDGE",
-      "originTrainer": "",
-      "originTrack": "",
-      "destination": "EAST COAST",
-      "track": "FAIR HILL",
-      "destinationTrainer": "B JACKSON",
-      "destinationFarm": "",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "EMPIRE WEST",
-          "stallSpace": 3.0
-        }
-      ],
-      "stallSpace": 3.0,
-      "id": "cd690b9df110"
     },
     {
       "dateTaken": "2026-12-16",
