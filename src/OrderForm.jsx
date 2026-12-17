@@ -148,10 +148,10 @@ export default function OrderForm({
         >
           <div>
             <div style={{ fontSize: 11, letterSpacing: 3, color: "#7f9c8c", fontFamily: "ui-monospace, monospace" }}>
-              {initial ? "EDIT ORDER" : "+ NEW ORDER"}
+              {initial && !initial.__copy ? "EDIT ORDER" : "+ NEW ORDER"}
             </div>
             <div style={{ fontSize: 20, fontWeight: 900, marginTop: 4 }}>
-              {initial ? "Edit transport request" : "Add a transport request"}
+              {initial && !initial.__copy ? "Edit transport request" : initial ? "Re-enter a past request" : "Add a transport request"}
             </div>
           </div>
           <button
@@ -389,7 +389,7 @@ export default function OrderForm({
                 cursor: !canSave || saving ? "not-allowed" : "pointer",
               }}
             >
-              {saving ? "Saving…" : initial ? "Save changes" : "Add order to board"}
+              {saving ? "Saving…" : initial && !initial.__copy ? "Save changes" : "Add order to board"}
             </button>
             </div>
           </div>

@@ -203,6 +203,23 @@ export async function fetchAppOrders() {
   return results.map((item) => fieldsToOrder(item, colMap)).filter((o) => (o.status || "Open") === "Open");
 }
 
+// Every order ever entered through "+ New Order" -- open, completed and
+// canceled -- for "Find an order". Same shape as fetchAppOrders(); each
+// carries its status.
+export async function fetchAllAppOrders() {
+  const listId = await getListId();
+  const colMap = await resolveColumnMap();
+  const sid = await resolveSite();
+  const results = [];
+  let url = `/sites/${sid}/lists/${listId}/items?expand=fields&$top=200`;
+  while (url) {
+    const page = await graphFetch(url);
+    results.push(...(page.value || []));
+    url = page["@odata.nextLink"] || null;
+  }
+  return results.map((item) => fieldsToOrder(item, colMap));
+}
+
 export async function createAppOrder(orderDraft) {
   const listId = await getListId();
   const colMap = await resolveColumnMap();
