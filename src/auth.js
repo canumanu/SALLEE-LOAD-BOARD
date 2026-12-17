@@ -75,16 +75,43 @@ export function signIn() {
 // reloads to the sign-in screen. Deliberately NOT msalInstance.logoutRedirect()
 // -- that performs a full Microsoft 365 sign-out (ending Outlook/Teams/etc
 // sessions too), which is outside what "sign out of the load board" should do.
-export function signOut() {
+//
+// 2026-12-17 fix: the old version only deleted localStorage keys starting with
+// "msal." or containing the client id. MSAL's ACCOUNT entry is named
+// "<homeAccountId>-login.windows.net-<tenantId>" (neither), so it survived, and on
+// reload MSAL 3.x's createKeyMaps() rebuilt its index from it -> the board came
+// straight back signed in. Now: MSAL's own clearCache() (local-only, does NOT end
+// the Microsoft 365 session), then sweep any leftover MSAL entries, incl. ones
+// keyed by the tenant id. Safe for the other Sallee boards on this origin: the
+// Dispatch and Local Dispatch boards keep their MSAL cache in sessionStorage.
+export async function signOut() {
   try {
     sessionStorage.removeItem(SITE_ID_CACHE_KEY);
+  } catch {
+    // ignore
+  }
+  try {
+    if (msalInstance) {
+      const account = currentAccount || msalInstance.getActiveAccount();
+      await msalInstance.clearCache(account ? { account } : undefined);
+    }
+  } catch (err) {
+    console.warn("MSAL clearCache failed; falling back to manual cleanup", err);
+  }
+  try {
+    const tenant = String(cfg.tenantId || "").toLowerCase();
     Object.keys(localStorage)
-      .filter((k) => k.indexOf("msal.") === 0 || k.indexOf(cfg.clientId || "\0") !== -1)
+      .filter(
+        (k) =>
+          k.indexOf("msal.") === 0 ||
+          k.indexOf(cfg.clientId || "\0") !== -1 ||
+          (tenant && k.toLowerCase().indexOf(tenant) !== -1)
+      )
       .forEach((k) => localStorage.removeItem(k));
   } catch {
-    // ignore storage errors (private browsing etc.) -- the reload below is
-    // still a safe fallback even if cache clearing partially fails.
+    // ignore storage errors (private browsing etc.)
   }
+  currentAccount = null;
   location.reload();
 }
 
