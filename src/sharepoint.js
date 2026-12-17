@@ -46,6 +46,10 @@ function getListId() {
 }
 
 let columnMapPromise = null;
+export function isUnwritableColumn(col) {
+  return !!(col.readOnly || /^LinkTitle/i.test(col.name || "") || col.name === "_ComplianceTag" || col.name === "ContentType");
+}
+
 async function resolveColumnMap() {
   if (columnMapPromise) return columnMapPromise;
   columnMapPromise = (async () => {
@@ -54,6 +58,12 @@ async function resolveColumnMap() {
     const resp = await graphFetch(`/sites/${sid}/lists/${listId}/columns`);
     const byDisplayName = {};
     for (const col of resp.value || []) {
+      // Skip read-only / computed columns. A list made "From Excel" renames
+      // the built-in Title column after the sheet's first heading, and
+      // SharePoint's read-only twins of it (LinkTitle, LinkTitleNoMenu)
+      // carry the SAME display name -- writing to one fails with a 403
+      // "Field 'LinkTitle' is read-only" that looks like a permissions error.
+      if (isUnwritableColumn(col)) continue;
       byDisplayName[col.displayName] = col.name; // col.name = internal/Graph field name
     }
     const map = {};

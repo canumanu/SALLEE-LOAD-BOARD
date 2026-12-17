@@ -12,6 +12,7 @@
 // and the board keeps using this-browser-only loads exactly as before.
 
 import { graphFetch, resolveSite, findList } from "./auth.js";
+import { isUnwritableColumn } from "./sharepoint.js";
 
 const cfg = (typeof window !== "undefined" && window.SALLEE_LOAD_BOARD_CONFIG) || {};
 export const BUILT_LOADS_LIST_NAME = cfg.builtLoadsListName || "Built Loads";
@@ -53,6 +54,7 @@ function getListId() {
 }
 
 let columnMapPromise = null;
+let dateColumns = new Set(); // columns SharePoint made Date columns (e.g. TripDate from the Excel import)
 async function resolveColumnMap() {
   if (columnMapPromise) return columnMapPromise;
   columnMapPromise = (async () => {
@@ -60,7 +62,12 @@ async function resolveColumnMap() {
     const sid = await resolveSite();
     const resp = await graphFetch(`/sites/${sid}/lists/${listId}/columns`);
     const byDisplayName = {};
-    for (const col of resp.value || []) byDisplayName[col.displayName] = col.name;
+    dateColumns = new Set();
+    for (const col of resp.value || []) {
+      if (isUnwritableColumn(col)) continue; // see src/sharepoint.js -- LinkTitle twin of a renamed Title
+      byDisplayName[col.displayName] = col.name;
+      if (col.dateTime) dateColumns.add(col.name);
+    }
     const map = {};
     const missing = [];
     for (const [ourKey, displayName] of Object.entries(FIELD_DISPLAY_NAMES)) {
@@ -99,7 +106,10 @@ function loadToFields(load, colMap) {
   const fields = { Title: (load.label || "Load").slice(0, 255) };
   for (const [ourKey, val] of Object.entries(values)) {
     const internal = colMap[ourKey];
-    if (internal) fields[internal] = NUMBER_FIELDS.has(ourKey) ? Number(val) || 0 : String(val);
+    if (!internal || internal === "Title") continue; // Title is set above
+    if (NUMBER_FIELDS.has(ourKey)) fields[internal] = Number(val) || 0;
+    else if (dateColumns.has(internal)) fields[internal] = /^\d{4}-\d{2}-\d{2}$/.test(String(val)) ? `${val}T12:00:00Z` : null;
+    else fields[internal] = String(val);
   }
   return fields;
 }
@@ -123,7 +133,7 @@ function itemToLoad(item, colMap) {
     destination: String(get("destination") || ""),
     driver: String(get("driver") || ""),
     driverId: String(get("driverId") || ""),
-    tripDate: String(get("tripDate") || ""),
+    tripDate: String(get("tripDate") || "").replace(/^(\d{4}-\d{2}-\d{2})T.*$/, "$1"),
     capacity: Number(get("capacity")) || 21,
     stalls: Number(get("stalls")) || 0,
     horses: String(get("horses") || ""),
@@ -148,6 +158,9 @@ export async function fetchBuiltLoads() {
   }
   return results
     .map((item) => itemToLoad(item, colMap))
+    // Ignore blank rows (e.g. empty lines brought in by the "From Excel" import):
+    // no name, no lane and no orders = not a load.
+    .filter((l) => (l.label && l.label !== "Load") || l.origin || l.destination || l.orderIds.length)
     .filter((l) => !/^(completed|canceled|cancelled|deleted)$/i.test(l.status || ""));
 }
 
