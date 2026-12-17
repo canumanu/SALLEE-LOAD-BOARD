@@ -1,6 +1,12 @@
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import OrderForm from "./src/OrderForm.jsx";
 import { fetchAppOrders, createAppOrder, updateAppOrder, markCompleted, markCanceled } from "./src/sharepoint.js";
+import { fetchBuiltLoads, createBuiltLoad, updateBuiltLoad, deleteBuiltLoad, setBuiltLoadJobRef } from "./src/builtLoads.js";
+import { fetchDispatchDrivers, dispatchDriverLabel, fetchJobsFor, linkJobToLoad, createJobForLoad } from "./src/dispatchLink.js";
+import { toIsoDate } from "./src/voiceParse.js";
+import { canListen, listenOnce, say, isYes, isNo, stopListening } from "./src/speech.js";
+import LoadVoicePanel from "./src/LoadVoice.jsx";
+import LinkPrompt from "./src/LinkPrompt.jsx";
 
 const ORDERS_JSON_URL = "data/orders.json";
 const POLL_INTERVAL_MS = 30000;
@@ -661,15 +667,22 @@ const selectStyle = {
   outline: "none",
 };
 
-function BuildLoadModal({ pool, origins, destinations, initial, nextLoadNumber, onSave, onDelete, onClose }) {
+function BuildLoadModal({ pool, origins, destinations, initial, prefill, drivers = [], storageNote, nextLoadNumber, onSave, onDelete, onClose }) {
   const editing = !!initial;
-  const [origin, setOrigin] = useState(initial?.origin || "");
-  const [destination, setDestination] = useState(initial?.destination || "");
+  const start = initial || prefill || {};
+  const [origin, setOrigin] = useState(start.origin || "");
+  const [destination, setDestination] = useState(start.destination || "");
   const [selectedIds, setSelectedIds] = useState(() => new Set(initial?.orderIds || []));
   const [label, setLabel] = useState(initial?.label || `Load #${nextLoadNumber}`);
-  const [driver, setDriver] = useState(initial?.driver || "");
-  const [tripDate, setTripDate] = useState(initial?.tripDate || "");
-  const [capacity, setCapacity] = useState(initial?.capacity || DEFAULT_CAPACITY);
+  const [driver, setDriver] = useState(start.driver || "");
+  const [driverId, setDriverId] = useState(start.driverId || "");
+  // Trip date is stored as YYYY-MM-DD (date picker) so it can be matched to the
+  // Dispatch Board; older free-text dates that can't be read stay as text.
+  const startIso = toIsoDate(start.tripDate || "");
+  const [tripDate, setTripDate] = useState(startIso || start.tripDate || "");
+  const tripDateIsText = !!tripDate && !/^\d{4}-\d{2}-\d{2}$/.test(tripDate);
+  const [capacity, setCapacity] = useState(start.capacity || DEFAULT_CAPACITY);
+  const [voiceStatus, setVoiceStatus] = useState("");
 
   const selectedOrders = useMemo(
     () => pool.filter((o) => selectedIds.has(o.id)),
@@ -708,16 +721,64 @@ function BuildLoadModal({ pool, origins, destinations, initial, nextLoadNumber, 
 
   function handleSave() {
     if (selectedIds.size === 0) return;
-    onSave({
-      id: initial?.id || generateId(),
-      label: label.trim() || `Load #${nextLoadNumber}`,
-      origin: origin || selectedOrders[0]?.origin || "",
-      destination: destination || selectedOrders[0]?.destination || "",
-      driver: driver.trim(),
-      tripDate: tripDate.trim(),
-      capacity,
-      orderIds: Array.from(selectedIds),
-    });
+    stopListening();
+    onSave(
+      {
+        ...(initial || {}),
+        id: initial?.id || generateId(),
+        label: label.trim() || `Load #${nextLoadNumber}`,
+        origin: origin || selectedOrders[0]?.origin || "",
+        destination: destination || selectedOrders[0]?.destination || "",
+        driver: driver.trim(),
+        driverId: driverId || "",
+        tripDate: tripDate.trim(),
+        capacity,
+        orderIds: Array.from(selectedIds),
+      },
+      { fromVoice: !!(prefill && prefill.fromVoice) }
+    );
+  }
+
+  // Opened from voice: run Auto-fill once, then read the result back and
+  // listen for "yes" to create the load.
+  const handleSaveRef = useRef(handleSave);
+  handleSaveRef.current = handleSave;
+  const bookedRef = useRef(0);
+  bookedRef.current = booked;
+  const countRef = useRef(0);
+  countRef.current = selectedIds.size;
+  useEffect(() => {
+    if (!prefill || editing) return;
+    if (prefill.autoFill && hasLane) autoFillToCapacity();
+    if (!prefill.fromVoice) return;
+    let live = true;
+    const t = setTimeout(async () => {
+      const n = countRef.current;
+      const msg = n
+        ? `${n} request${n === 1 ? "" : "s"}, ${formatStalls(bookedRef.current)} stalls on it. Say yes to create the load.`
+        : "No open requests matched this lane. You can still pick some, then click Create load.";
+      const spoke = await say(msg);
+      if (!n || !spoke || !canListen || !live) return;
+      setVoiceStatus("🎤 Listening for “yes” or “cancel”…");
+      try {
+        const heard = await listenOnce();
+        if (!live) return;
+        setVoiceStatus("");
+        if (isYes(heard)) handleSaveRef.current();
+        else if (isNo(heard)) onClose();
+        else if (heard) setVoiceStatus(`Heard “${heard}” — click Create load when ready.`);
+      } catch {
+        setVoiceStatus("");
+      }
+    }, 350);
+    return () => { live = false; clearTimeout(t); stopListening(); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  function onDriverInput(v) {
+    setDriver(v);
+    const match = drivers.find((d) => dispatchDriverLabel(d).toUpperCase() === v.trim().toUpperCase());
+    setDriverId(match ? match.id : "");
   }
 
   return (
@@ -757,7 +818,7 @@ function BuildLoadModal({ pool, origins, destinations, initial, nextLoadNumber, 
                 {label || "Untitled load"}
               </div>
               <div style={{ fontSize: 12, color: "#7f9c8c", marginTop: 4 }}>
-                This never touches the ORDERS sheet — it's just a local grouping in this browser.
+                {storageNote || "This never touches the ORDERS sheet — it's just a local grouping in this browser."}
               </div>
             </div>
             <button onClick={onClose} style={{ ...btnSmall, width: 32, height: 32, fontSize: 18 }}>
@@ -796,14 +857,33 @@ function BuildLoadModal({ pool, origins, destinations, initial, nextLoadNumber, 
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 4, flex: "1 1 140px" }}>
               <label style={labelStyle}>DRIVER (OPTIONAL)</label>
-              <input value={driver} onChange={(e) => setDriver(e.target.value)} placeholder="—" style={selectStyle} />
+              <input
+                value={driver}
+                onChange={(e) => onDriverInput(e.target.value)}
+                placeholder={drivers.length ? "Pick or type…" : "—"}
+                list="sallee-dispatch-drivers"
+                style={selectStyle}
+                title={driverId ? "Matched to the Dispatch Board's driver list" : ""}
+              />
+              <datalist id="sallee-dispatch-drivers">
+                {drivers.map((d) => (
+                  <option key={d.id} value={dispatchDriverLabel(d)} />
+                ))}
+              </datalist>
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 4, flex: "1 1 140px" }}>
               <label style={labelStyle}>TRIP DATE (OPTIONAL)</label>
-              <input value={tripDate} onChange={(e) => setTripDate(e.target.value)} placeholder="—" style={selectStyle} />
+              {tripDateIsText ? (
+                <input value={tripDate} onChange={(e) => setTripDate(e.target.value)} placeholder="—" style={selectStyle} title="Older free-text date — clear it to get the date picker" />
+              ) : (
+                <input type="date" value={tripDate} onChange={(e) => setTripDate(e.target.value)} style={selectStyle} />
+              )}
             </div>
           </div>
 
+          {voiceStatus && (
+            <div style={{ fontSize: 13, color: "#ff8a80", fontWeight: 700, marginBottom: 12 }}>{voiceStatus}</div>
+          )}
           <StallStrip load={previewLoad} capacity={capacity} onCapacityChange={setCapacity} />
 
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 22, marginBottom: 10 }}>
@@ -936,7 +1016,13 @@ function BuildLoadModal({ pool, origins, destinations, initial, nextLoadNumber, 
   );
 }
 
-function CreatedLoadRow({ load, resolvedOrders, capacity, onClick, onDelete }) {
+function prettyTripDate(v) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(v || "")) return v || "";
+  const [y, m, d] = v.split("-").map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString(undefined, { weekday: "short", month: "numeric", day: "numeric" });
+}
+
+function CreatedLoadRow({ load, resolvedOrders, capacity, onClick, onDelete, onLink, localOnly }) {
   const booked = stallsBooked({ orders: resolvedOrders });
   const status = statusFor(booked, capacity);
   const s = STATUS_STYLE[status];
@@ -966,7 +1052,9 @@ function CreatedLoadRow({ load, resolvedOrders, capacity, onClick, onDelete }) {
         <div style={{ fontSize: 12, color: "#7f9c8c", marginTop: 4 }}>
           {resolvedOrders.length} {resolvedOrders.length === 1 ? "request" : "requests"}
           {load.driver ? ` · driver: ${load.driver}` : ""}
-          {load.tripDate ? ` · ${load.tripDate}` : ""}
+          {load.tripDate ? ` · ${prettyTripDate(load.tripDate)}` : ""}
+          {load.jobRef ? <span style={{ color: "#7be0a8", fontWeight: 700 }}> · 🔗 on dispatch board</span> : null}
+          {localOnly ? <span style={{ color: "#f0a95a", fontWeight: 700 }}> · only in this browser</span> : null}
         </div>
       </div>
       <div style={{ display: "flex", alignItems: "center", gap: 12, flexShrink: 0 }}>
@@ -987,6 +1075,18 @@ function CreatedLoadRow({ load, resolvedOrders, capacity, onClick, onDelete }) {
         >
           {s.label}
         </span>
+        {onLink && (
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              onLink();
+            }}
+            title={load.jobRef ? "Change which job card this load is linked to" : "Link this load to the driver's job card on the Dispatch Board"}
+            style={{ ...btnSmall, width: 28, height: 28, fontSize: 13, color: load.jobRef ? "#7be0a8" : undefined }}
+          >
+            🔗
+          </button>
+        )}
         <a
           href={buildPrintHref(resolvedOrders, { label: load.label, driver: load.driver, tripDate: load.tripDate })}
           target="_blank"
@@ -1009,6 +1109,69 @@ function CreatedLoadRow({ load, resolvedOrders, capacity, onClick, onDelete }) {
       </div>
     </div>
   );
+}
+
+// Built loads: when signed in and the "Built Loads" SharePoint list exists,
+// loads live there (shared by everyone, polled like the Load Orders list).
+// mode: "local" (signed out) | "missing" (list not created yet) |
+// "error" (couldn't read it) | "sharepoint".
+function useBuiltLoads(enabled) {
+  const [spLoads, setSpLoads] = useState([]);
+  const [mode, setMode] = useState("local");
+  const [error, setError] = useState(null);
+  const pollRef = useRef(null);
+  useEffect(() => {
+    if (!enabled) {
+      setMode("local");
+      return;
+    }
+    let cancelled = false;
+    async function poll() {
+      try {
+        const list = await fetchBuiltLoads();
+        if (cancelled) return;
+        setSpLoads(list);
+        setMode("sharepoint");
+        setError(null);
+      } catch (err) {
+        if (cancelled) return;
+        if (err && err.code === "LIST_NOT_FOUND") {
+          setMode((m) => (m === "sharepoint" ? m : "missing"));
+        } else {
+          console.error("Built Loads list read failed", err);
+          setError(err);
+          setMode((m) => (m === "sharepoint" ? m : "error"));
+        }
+      }
+    }
+    pollRef.current = poll;
+    poll();
+    const id = setInterval(poll, POLL_INTERVAL_MS);
+    return () => {
+      cancelled = true;
+      clearInterval(id);
+    };
+  }, [enabled]);
+  return { spLoads, setSpLoads, mode, error, refresh: () => pollRef.current && pollRef.current() };
+}
+
+function useDispatchDrivers(enabled) {
+  const [drivers, setDrivers] = useState([]);
+  const [error, setError] = useState(null);
+  useEffect(() => {
+    if (!enabled) return;
+    let cancelled = false;
+    fetchDispatchDrivers()
+      .then((d) => !cancelled && setDrivers(d))
+      .catch((err) => {
+        console.warn("Couldn't read the Dispatch Board's Drivers list", err);
+        if (!cancelled) setError(err);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [enabled]);
+  return { drivers, error };
 }
 
 // Polls the "+ New Order" Load Orders SharePoint list (live, via the
@@ -1060,6 +1223,34 @@ function useAppOrders(enabled) {
 // App orders (the "+ New Order" SharePoint list) always win over a
 // spreadsheet order sharing the same id -- in practice ids never collide
 // (app orders are "sp-<itemId>"), this just keeps the merge safe either way.
+// Lane text cleanup: the ORDERS sheet has "KENTUCKY" and "KENTUCKY " (trailing
+// space) etc., which split one real lane into two and made Auto-fill miss orders.
+// Every lane/track value is trimmed, inner spaces collapsed and upper-cased.
+function cleanLane(v) {
+  return String(v == null ? "" : v).replace(/\s+/g, " ").trim().toUpperCase();
+}
+// A sheet row with nothing filled in (no lane, farm, trainer, requester, stalls
+// or horse names) is a blank spreadsheet line, not an order -- keep it off the board.
+function isBlankOrder(o) {
+  const has = (v) => String(v == null ? "" : v).trim() !== "";
+  if (has(o.origin) || has(o.destination) || has(o.originFarm) || has(o.destinationFarm)) return false;
+  if (has(o.originTrainer) || has(o.destinationTrainer) || has(o.requestedBy) || has(o.originTrack) || has(o.track)) return false;
+  if ((Number(o.stallSpace) || 0) > 0) return false;
+  if ((o.horses || []).some((h) => has(h && h.name))) return false;
+  return true;
+}
+function cleanOrders(list) {
+  return list
+    .filter((o) => !isBlankOrder(o))
+    .map((o) => ({
+      ...o,
+      origin: cleanLane(o.origin),
+      destination: cleanLane(o.destination),
+      originTrack: cleanLane(o.originTrack),
+      track: cleanLane(o.track),
+    }));
+}
+
 function mergeAppOrders(spreadsheetOrders, appOrders) {
   if (!appOrders.length) return spreadsheetOrders;
   const appIds = new Set(appOrders.map((o) => o.id));
@@ -1126,7 +1317,7 @@ function useLiveOrders() {
           seenIds.current = new Set(liveOrders.map((o) => o.id));
           firstLiveFetch.current = false;
         } else {
-          const fresh = liveOrders.filter((o) => !seenIds.current.has(o.id));
+          const fresh = liveOrders.filter((o) => !seenIds.current.has(o.id) && !isBlankOrder(o));
           if (fresh.length) {
             setNewlyAdded((prev) => [...fresh, ...prev].slice(0, 20));
             seenIds.current = new Set(liveOrders.map((o) => o.id));
@@ -1283,17 +1474,27 @@ export default function SalleeLoadBoard({ demoMode = true, account = null, onSig
   // demo mode and a signed-out board both fall back to spreadsheet-only.
   const appOrdersEnabled = !demoMode && !!account;
   const { appOrders, setAppOrders, appOrdersError, appOrdersLoaded } = useAppOrders(appOrdersEnabled);
-  const orders = useMemo(() => mergeAppOrders(liveOrders, appOrders), [liveOrders, appOrders]);
+  const orders = useMemo(() => cleanOrders(mergeAppOrders(liveOrders, appOrders)), [liveOrders, appOrders]);
 
-  const [createdLoads, setCreatedLoads] = useState(() => loadCreatedLoads());
+  // Loads made in this browser before the Built Loads list existed (or while
+  // signed out / the list is missing) -- same localStorage as before.
+  const [localLoads, setLocalLoads] = useState(() => loadCreatedLoads());
   useEffect(() => {
-    saveCreatedLoads(createdLoads);
-  }, [createdLoads]);
+    saveCreatedLoads(localLoads);
+  }, [localLoads]);
+  const { spLoads, setSpLoads, mode: loadsMode, error: loadsError } = useBuiltLoads(appOrdersEnabled);
+  const spActive = loadsMode === "sharepoint";
+  const createdLoads = spActive ? spLoads : localLoads;
+  const browserOnlyLoads = spActive ? localLoads : [];
+  const { drivers: dispatchDrivers, error: driversError } = useDispatchDrivers(appOrdersEnabled);
+  const [voiceOpen, setVoiceOpen] = useState(false);
+  const [linkOffer, setLinkOffer] = useState(null);
+  const [uploading, setUploading] = useState(false);
 
   const ordersById = useMemo(() => new Map(orders.map((o) => [o.id, o])), [orders]);
   const usedOrderIds = useMemo(
-    () => new Set(createdLoads.flatMap((cl) => cl.orderIds)),
-    [createdLoads]
+    () => new Set([...createdLoads, ...browserOnlyLoads].flatMap((cl) => cl.orderIds)),
+    [createdLoads, browserOnlyLoads]
   );
   const openPool = useMemo(() => orders.filter((o) => !usedOrderIds.has(o.id)), [orders, usedOrderIds]);
 
@@ -1353,19 +1554,145 @@ export default function SalleeLoadBoard({ demoMode = true, account = null, onSig
     }
   }
 
-  function handleSaveCreatedLoad(saved) {
-    setCreatedLoads((prev) =>
-      prev.some((cl) => cl.id === saved.id)
-        ? prev.map((cl) => (cl.id === saved.id ? saved : cl))
-        : [...prev, saved]
-    );
+  // Horse list + stall total are saved with the load so the Dispatch Board
+  // (job card popup, trip sheet) can show them without re-reading orders.
+  function withLoadSummary(load) {
+    const os = (load.orderIds || []).map((id) => ordersById.get(id)).filter(Boolean);
+    const horses = os
+      .flatMap((o) => (o.horses && o.horses.length ? o.horses : [{ name: combinedName(o), stallSpace: o.stallSpace }]))
+      .map((h) => `${h.name || "?"}${h.stallSpace ? ` (${formatStalls(h.stallSpace)})` : ""}`)
+      .join(", ");
+    return { ...load, stalls: stallsBooked({ orders: os }), horses };
+  }
+
+  function describeLoadsError(err, fallback) {
+    if (err && err.status === 403) return `${fallback}: you don't have edit access to the Built Loads list — ask your dispatch admin.`;
+    return `${fallback}${err && err.message ? ` (${String(err.message).slice(0, 160)})` : ""}.`;
+  }
+
+  async function handleSaveCreatedLoad(saved, opts = {}) {
+    const isLocal = !spActive || (saved.id && !saved._spItemId && localLoads.some((l) => l.id === saved.id));
+    if (isLocal) {
+      setLocalLoads((prev) =>
+        prev.some((cl) => cl.id === saved.id) ? prev.map((cl) => (cl.id === saved.id ? saved : cl)) : [...prev, saved]
+      );
+      setEditingLoad(null);
+      if (opts.fromVoice) say(`${saved.label} created.`);
+      return;
+    }
+    const full = withLoadSummary(saved);
+    try {
+      let result;
+      if (saved._spItemId) {
+        await updateBuiltLoad(saved._spItemId, full);
+        result = { ...full, id: `sp-${saved._spItemId}` };
+        setSpLoads((prev) => prev.map((l) => (l._spItemId === saved._spItemId ? result : l)));
+      } else {
+        result = await createBuiltLoad(full);
+        setSpLoads((prev) => [...prev, result]);
+      }
+      setEditingLoad(null);
+      if (opts.fromVoice) await say(`${result.label} created.`);
+      if (result.driverId && /^\d{4}-\d{2}-\d{2}$/.test(result.tripDate || "") && !result.jobRef) {
+        offerLink(result, { voice: !!opts.fromVoice });
+      }
+    } catch (err) {
+      console.error("Save built load failed", err);
+      alert(describeLoadsError(err, "Couldn't save that load"));
+    }
+  }
+
+  async function handleDeleteCreatedLoad(id) {
+    const l = createdLoads.find((x) => x.id === id) || localLoads.find((x) => x.id === id);
+    if (l && l._spItemId) {
+      try {
+        await deleteBuiltLoad(l._spItemId);
+        setSpLoads((prev) => prev.filter((x) => x.id !== id));
+      } catch (err) {
+        alert(describeLoadsError(err, "Couldn't delete that load"));
+        return;
+      }
+    } else {
+      setLocalLoads((prev) => prev.filter((cl) => cl.id !== id));
+    }
     setEditingLoad(null);
   }
 
-  function handleDeleteCreatedLoad(id) {
-    setCreatedLoads((prev) => prev.filter((cl) => cl.id !== id));
-    setEditingLoad(null);
+  // One-time move of loads saved only in this browser up to the shared list.
+  async function uploadBrowserLoads() {
+    if (!browserOnlyLoads.length || uploading) return;
+    setUploading(true);
+    let ok = 0;
+    const failed = [];
+    for (const l of browserOnlyLoads) {
+      try {
+        const { id, ...rest } = l;
+        const created = await createBuiltLoad(withLoadSummary({ ...rest, tripDate: toIsoDate(l.tripDate) || l.tripDate || "" }));
+        setSpLoads((prev) => [...prev, created]);
+        setLocalLoads((prev) => prev.filter((x) => x.id !== l.id));
+        ok++;
+      } catch (err) {
+        failed.push(`${l.label}: ${describeLoadsError(err, "failed")}`);
+      }
+      await new Promise((r) => setTimeout(r, 200));
+    }
+    setUploading(false);
+    alert(`${ok} load${ok === 1 ? "" : "s"} moved to the shared Built Loads list.${failed.length ? "\n\nNot moved:\n" + failed.join("\n") : ""}`);
   }
+
+  // ---- Link a saved load to the Dispatch Board ----
+  async function offerLink(load, { voice = false } = {}) {
+    let driver = null;
+    try {
+      const list = dispatchDrivers.length ? dispatchDrivers : await fetchDispatchDrivers();
+      driver = list.find((d) => String(d.id) === String(load.driverId)) || null;
+    } catch {
+      // handled below
+    }
+    if (!driver) {
+      setLinkOffer({ load, driver: null, loading: false, error: "This load's driver isn't on the Dispatch Board's driver list — pick the driver from the list in Build a Load, then try 🔗 again.", voice });
+      return;
+    }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(load.tripDate || "")) {
+      setLinkOffer({ load, driver, loading: false, error: "Set a trip date on this load first (Build a Load → Trip date).", voice });
+      return;
+    }
+    setLinkOffer({ load, driver, jobs: [], loading: true, voice });
+    try {
+      const jobs = await fetchJobsFor(driver.id, load.tripDate);
+      setLinkOffer((o) => o && o.load.id === load.id ? { ...o, jobs, loading: false } : o);
+    } catch (err) {
+      setLinkOffer((o) => o && o.load.id === load.id ? { ...o, loading: false, error: describeDispatchError(err, "Couldn't read the Dispatch Board's job cards") } : o);
+    }
+  }
+
+  function describeDispatchError(err, fallback) {
+    if (err && err.status === 403) return `${fallback}: you don't have edit access to the Dispatch Board's job cards.`;
+    return `${fallback}${err && err.message ? ` (${String(err.message).slice(0, 140)})` : ""}.`;
+  }
+
+  async function finishLink(kind, job) {
+    const offer = linkOffer;
+    if (!offer) return;
+    setLinkOffer({ ...offer, busy: true });
+    try {
+      const jobId = kind === "link" ? await linkJobToLoad(job.spId, offer.load) : await createJobForLoad(offer.load, offer.driver, (offer.jobs || []).length);
+      const jobRef = `Job ${jobId}`;
+      await setBuiltLoadJobRef(offer.load._spItemId, jobRef);
+      setSpLoads((prev) => prev.map((l) => (l._spItemId === offer.load._spItemId ? { ...l, jobRef } : l)));
+      const doneText = kind === "link" ? "Linked to the job card on the Dispatch Board." : "Job card created on the Dispatch Board, linked to this load.";
+      setLinkOffer({ ...offer, busy: false, done: doneText });
+      if (offer.voice) say(kind === "link" ? "Linked." : "Job card created.");
+    } catch (err) {
+      setLinkOffer({ ...offer, busy: false, error: describeDispatchError(err, kind === "link" ? "Couldn't link the job card" : "Couldn't create the job card") });
+    }
+  }
+
+  const loadsStorageNote = spActive
+    ? "Saved to the shared Built Loads list — everyone signed in sees it, and it can be linked to a Dispatch Board job card."
+    : loadsMode === "missing"
+    ? "Saved in this browser only — the shared \"Built Loads\" SharePoint list hasn't been created yet."
+    : undefined;
 
   const allLoads = useMemo(() => buildLoads(openPool), [openPool]);
 
@@ -1554,6 +1881,24 @@ export default function SalleeLoadBoard({ demoMode = true, account = null, onSig
               </button>
             )}
             <button
+              onClick={() => setVoiceOpen(true)}
+              title="Build a load by voice"
+              style={{
+                background: "transparent",
+                color: "#f0c95a",
+                border: "1px solid #f0c95a",
+                borderRadius: 10,
+                padding: "12px 16px",
+                fontWeight: 800,
+                fontSize: 13,
+                letterSpacing: 0.5,
+                cursor: "pointer",
+                whiteSpace: "nowrap",
+              }}
+            >
+              🎤 Voice
+            </button>
+            <button
               onClick={() => setEditingLoad({})}
               style={{
                 background: "#f0c95a",
@@ -1733,14 +2078,27 @@ export default function SalleeLoadBoard({ demoMode = true, account = null, onSig
         )}
       </div>
 
-      {createdLoads.length > 0 && (
+      {(createdLoads.length > 0 || browserOnlyLoads.length > 0) && (
         <div style={{ padding: "0 26px 40px 26px" }}>
           <div style={{ fontSize: 11, letterSpacing: 2, color: "#7f9c8c", fontFamily: "ui-monospace, monospace", marginBottom: 10 }}>
-            LOADS BUILT — {createdLoads.length}
+            LOADS BUILT — {createdLoads.length + browserOnlyLoads.length}
+            {spActive ? " · SHARED" : loadsMode === "missing" ? " · THIS BROWSER ONLY (Built Loads list not set up yet)" : ""}
+            {loadsMode === "error" && loadsError ? " · ⚠ couldn't reach the Built Loads list" : ""}
           </div>
+          {browserOnlyLoads.length > 0 && (
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap", background: "rgba(240,169,90,0.08)", border: "1px solid #6b4a1f", borderRadius: 12, padding: "12px 16px", marginBottom: 10, fontSize: 13, color: "#f0c99a" }}>
+              <div>
+                {browserOnlyLoads.length} load{browserOnlyLoads.length === 1 ? " is" : "s are"} saved only in this browser — nobody else can see {browserOnlyLoads.length === 1 ? "it" : "them"} and {browserOnlyLoads.length === 1 ? "it" : "they"} can't be linked to the Dispatch Board.
+              </div>
+              <button onClick={uploadBrowserLoads} disabled={uploading} style={{ background: "#f0c95a", color: "#0a2417", border: "none", borderRadius: 8, padding: "8px 14px", fontWeight: 800, fontSize: 12, cursor: uploading ? "wait" : "pointer" }}>
+                {uploading ? "Moving…" : "Move to shared list"}
+              </button>
+            </div>
+          )}
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-            {createdLoads.map((cl) => {
+            {[...createdLoads, ...browserOnlyLoads].map((cl) => {
               const resolvedOrders = cl.orderIds.map((id) => ordersById.get(id)).filter(Boolean);
+              const isShared = !!cl._spItemId;
               return (
                 <CreatedLoadRow
                   key={cl.id}
@@ -1749,6 +2107,8 @@ export default function SalleeLoadBoard({ demoMode = true, account = null, onSig
                   capacity={cl.capacity || DEFAULT_CAPACITY}
                   onClick={() => setEditingLoad({ load: cl })}
                   onDelete={() => handleDeleteCreatedLoad(cl.id)}
+                  onLink={isShared ? () => offerLink(cl) : null}
+                  localOnly={spActive && !isShared}
                 />
               );
             })}
@@ -1771,7 +2131,7 @@ export default function SalleeLoadBoard({ demoMode = true, account = null, onSig
           pool={
             editingLoad.load
               ? orders.filter((o) => {
-                  const owner = createdLoads.find((cl) => cl.orderIds.includes(o.id));
+                  const owner = [...createdLoads, ...browserOnlyLoads].find((cl) => cl.orderIds.includes(o.id));
                   return !owner || owner.id === editingLoad.load.id;
                 })
               : openPool
@@ -1779,10 +2139,39 @@ export default function SalleeLoadBoard({ demoMode = true, account = null, onSig
           origins={origins}
           destinations={destinations}
           initial={editingLoad.load || null}
-          nextLoadNumber={createdLoads.length + 1}
+          prefill={editingLoad.prefill || null}
+          drivers={dispatchDrivers}
+          storageNote={editingLoad.load && !editingLoad.load._spItemId && spActive ? "Saved only in this browser — use “Move to shared list” to share it." : loadsStorageNote}
+          nextLoadNumber={createdLoads.length + browserOnlyLoads.length + 1}
           onSave={handleSaveCreatedLoad}
           onDelete={() => editingLoad.load && handleDeleteCreatedLoad(editingLoad.load.id)}
           onClose={() => setEditingLoad(null)}
+        />
+      )}
+
+      {voiceOpen && (
+        <LoadVoicePanel
+          origins={origins.filter(Boolean)}
+          destinations={destinations.filter(Boolean)}
+          drivers={dispatchDrivers}
+          driversError={appOrdersEnabled ? driversError : null}
+          onClose={() => setVoiceOpen(false)}
+          onBuild={(prefill) => {
+            setVoiceOpen(false);
+            setEditingLoad({ prefill });
+          }}
+        />
+      )}
+
+      {linkOffer && (
+        <LinkPrompt
+          offer={linkOffer}
+          onLink={(job) => finishLink("link", job)}
+          onCreate={() => finishLink("create")}
+          onClose={() => {
+            stopListening();
+            setLinkOffer(null);
+          }}
         />
       )}
 
