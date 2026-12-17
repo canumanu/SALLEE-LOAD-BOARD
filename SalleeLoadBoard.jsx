@@ -7,6 +7,7 @@ import { toIsoDate } from "./src/voiceParse.js";
 import { canListen, listenOnce, say, isYes, isNo, stopListening } from "./src/speech.js";
 import LoadVoicePanel from "./src/LoadVoice.jsx";
 import LinkPrompt from "./src/LinkPrompt.jsx";
+import FindOrderPanel from "./src/FindOrder.jsx";
 
 const ORDERS_JSON_URL = "data/orders.json";
 const POLL_INTERVAL_MS = 30000;
@@ -1488,6 +1489,7 @@ export default function SalleeLoadBoard({ demoMode = true, account = null, onSig
   const browserOnlyLoads = spActive ? localLoads : [];
   const { drivers: dispatchDrivers, error: driversError } = useDispatchDrivers(appOrdersEnabled);
   const [voiceOpen, setVoiceOpen] = useState(false);
+  const [findOpen, setFindOpen] = useState(false);
   const [linkOffer, setLinkOffer] = useState(null);
   const [uploading, setUploading] = useState(false);
 
@@ -1880,6 +1882,25 @@ export default function SalleeLoadBoard({ demoMode = true, account = null, onSig
                 + New Order
               </button>
             )}
+            {appOrdersEnabled && (
+              <button
+                onClick={() => setFindOpen(true)}
+                title="Search every order — open, completed and canceled"
+                style={{
+                  background: "transparent",
+                  color: "#9fb8a8",
+                  border: "1px solid #2c4a3a",
+                  borderRadius: 10,
+                  padding: "12px 16px",
+                  fontWeight: 800,
+                  fontSize: 13,
+                  cursor: "pointer",
+                  whiteSpace: "nowrap",
+                }}
+              >
+                🔍 Find
+              </button>
+            )}
             <button
               onClick={() => setVoiceOpen(true)}
               title="Build a load by voice"
@@ -2149,6 +2170,37 @@ export default function SalleeLoadBoard({ demoMode = true, account = null, onSig
         />
       )}
 
+      {findOpen && (
+        <FindOrderPanel
+          boardOrderIds={new Set(orders.map((o) => o.id))}
+          onClose={() => setFindOpen(false)}
+          onReenter={
+            appOrdersEnabled
+              ? (o) => {
+                  setFindOpen(false);
+                  setOrderSaveError(null);
+                  setEditingOrder({
+                    copyOf: {
+                      __copy: true,
+                      requestedBy: o.requestedBy || "",
+                      origin: cleanLane(o.origin),
+                      originTrack: cleanLane(o.originTrack),
+                      originTrainer: o.originTrainer || "",
+                      originFarm: o.originFarm || "",
+                      destination: cleanLane(o.destination),
+                      track: cleanLane(o.track),
+                      destinationTrainer: o.destinationTrainer || "",
+                      destinationFarm: o.destinationFarm || "",
+                      horses: (o.horses || []).filter((h) => h && (h.name || h.stallSpace)),
+                      notes: o.notes || "",
+                    },
+                  });
+                }
+              : null
+          }
+        />
+      )}
+
       {voiceOpen && (
         <LoadVoicePanel
           origins={origins.filter(Boolean)}
@@ -2177,7 +2229,7 @@ export default function SalleeLoadBoard({ demoMode = true, account = null, onSig
 
       {editingOrder && (
         <OrderForm
-          initial={editingOrder.editing || null}
+          initial={editingOrder.editing || editingOrder.copyOf || null}
           defaultTakenBy={(account && (account.name || "").split(" ")[0]) || ""}
           origins={origins}
           destinations={destinations}
