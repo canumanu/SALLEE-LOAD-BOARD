@@ -4,7 +4,7 @@
   "description": "Sallee Horse Vans load board",
   "start_url": "./",
   "scope": "./",
-  "id": "./",
+  "id": "/SALLEE-LOAD-BOARD/",
   "display": "standalone",
   "background_color": "#05100b",
   "theme_color": "#05100b",
