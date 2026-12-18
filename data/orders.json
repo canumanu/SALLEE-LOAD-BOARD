@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-18T15:45:20.726243Z",
+  "syncedAt": "2026-12-18T15:50:21.721229Z",
   "orders": [
     {
       "dateTaken": "2026-12-02",
@@ -55,30 +55,6 @@
     },
     {
       "dateTaken": "2026-12-08",
-      "requestedDates": "DECEMBER 13-16TH",
-      "takenBy": "LESLIE ",
-      "requestedBy": "KRISTIN STEIN",
-      "origin": "EAST COAST ",
-      "originFarm": "SIRUS FARM",
-      "originTrainer": "",
-      "originTrack": "",
-      "destination": "SOUTH FLORIDA",
-      "track": "",
-      "destinationTrainer": "",
-      "destinationFarm": "WELLINGTON",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "1 HD",
-          "stallSpace": 3.0
-        }
-      ],
-      "stallSpace": 3.0,
-      "id": "594d9e5e14ed"
-    },
-    {
-      "dateTaken": "2026-12-08",
       "requestedDates": "JANUARY 11TH 2027",
       "takenBy": "LESLIE ",
       "requestedBy": "MICHELLE",
@@ -124,34 +100,6 @@
       ],
       "stallSpace": 1.5,
       "id": "ce257b7f8a58"
-    },
-    {
-      "dateTaken": "2026-12-14",
-      "requestedDates": "NEXT TRIP",
-      "takenBy": "SANDY",
-      "requestedBy": "",
-      "origin": "KENTUCKY ",
-      "originFarm": "",
-      "originTrainer": "M MAKER",
-      "originTrack": "CHURCHILL",
-      "destination": "SOUTH FLORIDA",
-      "track": "GULFSTREAM",
-      "destinationTrainer": "M MAKER",
-      "destinationFarm": "",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "1 HORSE",
-          "stallSpace": 3.0
-        },
-        {
-          "name": "GROOM + STUFF",
-          "stallSpace": null
-        }
-      ],
-      "stallSpace": 3.0,
-      "id": "da535feb61fd"
     },
     {
       "dateTaken": "2026-12-14",
