@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-19T14:55:19.444898Z",
+  "syncedAt": "2026-12-19T15:00:22.743090Z",
   "orders": [
     {
       "dateTaken": "2026-12-02",
@@ -119,30 +119,6 @@
       "horses": [
         {
           "name": "SUPER TWENTY SEVEN",
-          "stallSpace": 3.0
-        }
-      ],
-      "stallSpace": 3.0,
-      "id": "b519418369ac"
-    },
-    {
-      "dateTaken": "2026-12-14",
-      "requestedDates": "NEXT AVAILABLE",
-      "takenBy": "HARRY",
-      "requestedBy": "",
-      "origin": "EAST COAST ",
-      "originFarm": "NORTHVIEW STALLION STATION",
-      "originTrainer": "",
-      "originTrack": "",
-      "destination": "KENTUCKY ",
-      "track": "",
-      "destinationTrainer": "",
-      "destinationFarm": "ASAGI FARMS",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "LA MUSE",
           "stallSpace": 3.0
         }
       ],
