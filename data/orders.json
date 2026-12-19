@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-19T15:35:21.836174Z",
+  "syncedAt": "2026-12-19T15:40:19.359456Z",
   "orders": [
     {
       "dateTaken": "2026-12-02",
@@ -151,30 +151,6 @@
     },
     {
       "dateTaken": "2026-12-15",
-      "requestedDates": "ASAP",
-      "takenBy": "MANU",
-      "requestedBy": "",
-      "origin": "KENTUCKY ",
-      "originFarm": "",
-      "originTrainer": "",
-      "originTrack": "LACROIX",
-      "destination": "SOUTH FLORIDA",
-      "track": "PAYSON PARK",
-      "destinationTrainer": "C BROWN",
-      "destinationFarm": "",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "NEW GUINEA",
-          "stallSpace": 1.5
-        }
-      ],
-      "stallSpace": 1.5,
-      "id": "4ed2a5a9a36e"
-    },
-    {
-      "dateTaken": "2026-12-15",
       "requestedDates": "NEXT AVAILABLE",
       "takenBy": "ALEXXIS",
       "requestedBy": "JIMMIE",
@@ -196,38 +172,6 @@
       ],
       "stallSpace": 9.0,
       "id": "29c03a7280e5"
-    },
-    {
-      "dateTaken": "2026-12-16",
-      "requestedDates": "SAT 12/19",
-      "takenBy": "HARRY",
-      "requestedBy": "RUSTY",
-      "origin": "KENTUCKY ",
-      "originFarm": "",
-      "originTrainer": "R ARNOLD",
-      "originTrack": "KEENELAND",
-      "destination": "SOUTH FLORIDA",
-      "track": "PALM MEADOWS",
-      "destinationTrainer": "R ARNOLD",
-      "destinationFarm": "",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "PLENZA",
-          "stallSpace": 3.0
-        },
-        {
-          "name": "MACKINAC",
-          "stallSpace": 1.5
-        },
-        {
-          "name": "1 HD",
-          "stallSpace": 1.5
-        }
-      ],
-      "stallSpace": 6.0,
-      "id": "b862eba5bdda"
     },
     {
       "dateTaken": "2026-12-17",
