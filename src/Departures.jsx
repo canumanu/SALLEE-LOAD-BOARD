@@ -1,223 +1,112 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 
-// Live split-flap "Departures" board across the top of the Load Board.
-// Rows = loads being built (Built Loads) first, then open lanes from the
-// order pool. Pages rotate every few seconds; each cell flips through
-// random characters before settling, like an airport board.
+// "On the board" strip at the top of the Load Board: one card per load being
+// built (Built Loads) followed by the busiest open lanes. Plain, high-contrast
+// cards with a fill bar -- easy to read at a glance on a wall screen or phone.
 
-const FLAP_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/.·";
-const ROWS_PER_PAGE = 5;
-const PAGE_MS = 8000;
+const DESKTOP_LIMIT = 8;
 
 const CSS = `
-.dep{background:#06120c;border:1px solid #1d3527;border-radius:16px;padding:16px 18px 10px;
-  font-family:"JetBrains Mono",ui-monospace,monospace;color:#eef5f0;position:relative;overflow:hidden}
-.dep::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:repeating-linear-gradient(0deg,rgba(255,255,255,.015) 0 1px,transparent 1px 3px)}
-.dep-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}
-.dep-ttl{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:4px;color:#f0c95a;font-weight:700}
-.dep-dot{width:8px;height:8px;border-radius:50%;background:#7be0a8;box-shadow:0 0 8px #7be0a8;animation:dep-blink 1.4s ease infinite}
-.dep-meta{font-size:12px;color:#8fae9c;letter-spacing:1px;display:flex;gap:14px;align-items:center}
-.dep-meta b{color:#f0c95a}
-.dep-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1.35fr) minmax(0,.9fr) minmax(0,1.2fr) auto;column-gap:16px;align-items:center}
-.dep-h{font-size:10px;letter-spacing:2px;color:#5f8270;padding:0 0 6px;border-bottom:1px solid #16301f}
-.dep-row{display:contents;cursor:pointer}
-.dep-row>div{padding:7px 0;border-bottom:1px solid #102419;min-width:0}
-.dep-row:hover>div{background:rgba(240,201,90,.04)}
-.dep-cells{display:flex;gap:2px;overflow:hidden}
-.dep-c{flex:0 0 auto;width:17px;height:24px;display:flex;align-items:center;justify-content:center;
-  background:linear-gradient(#10261b 0 50%,#0c2016 50% 100%);border-radius:3px;font-size:14px;font-weight:700;position:relative}
-.dep-c::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#030b07}
-.dep-c.f{animation:dep-flip .09s linear}
-.dep-gold{color:#f0c95a}.dep-white{color:#fff}.dep-dim{color:#a9c3b4}
-.dep-pill{display:inline-block;font-size:10px;font-weight:800;letter-spacing:1.5px;padding:4px 10px;border-radius:999px;white-space:nowrap;font-family:Inter,system-ui,sans-serif}
-.dep-pill.building{background:#7be0a8;color:#06231a}
-.dep-pill.full{background:#f0c95a;color:#2a1f00}
-.dep-pill.over{background:#f07a5a;color:#2a0a00}
-.dep-pill.open{background:#173828;color:#7be0a8;border:1px solid #2c5a44}
-.dep-foot{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:11px;color:#5f8270}
-.dep-pages{display:flex;gap:5px}
-.dep-pg{width:18px;height:3px;border-radius:2px;background:#1d3527;border:none;padding:0;cursor:pointer}
-.dep-pg.on{background:#f0c95a}
-.dep-empty{padding:14px 0;color:#8fae9c;font-size:13px;grid-column:1/-1}
-@keyframes dep-blink{0%,100%{opacity:1}50%{opacity:.3}}
-@keyframes dep-flip{0%{transform:scaleY(1)}50%{transform:scaleY(.15)}100%{transform:scaleY(1)}}
-@media (max-width:900px){.dep-hide-md{display:none!important}.dep-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,.8fr) auto}}
-.dep-list{display:flex;flex-direction:column}
-.dep-prow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #102419;cursor:pointer}
-.dep-pstack{display:flex;flex-direction:column;gap:3px;min-width:0}
-.dep-pside{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex:0 0 auto}
-.dep-pstall{font-size:11px;color:#a9c3b4}
-@media (max-width:560px){
-  .dep{padding:12px 12px 8px;border-radius:12px}
-  .dep-c{width:12px;height:18px;font-size:11px;border-radius:2px}
-  .dep-cells{gap:1px}
-  .dep-hide-sm{display:none!important}
+.otb{background:#06120c;border:1px solid #1d3527;border-radius:16px;padding:16px 18px 14px;color:#eef5f0;font-family:Inter,system-ui,sans-serif}
+.otb-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.otb-ttl{display:flex;align-items:center;gap:10px;font-family:"Space Grotesk",Inter,sans-serif;font-size:15px;font-weight:700;letter-spacing:2px;color:#f0c95a}
+.otb-dot{width:9px;height:9px;border-radius:50%;background:#7be0a8;box-shadow:0 0 8px #7be0a8;animation:otb-pulse 1.8s ease infinite}
+.otb-meta{display:flex;gap:16px;font-size:14px;color:#a9c3b4}
+.otb-meta b{color:#fff;font-size:16px}
+.otb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.otb-card{background:#0b1c14;border:1px solid #1f3a2b;border-radius:14px;padding:14px 16px 13px;cursor:pointer;text-align:left;color:inherit;font:inherit;
+  display:flex;flex-direction:column;gap:9px;transition:border-color .15s,transform .15s;min-width:0}
+.otb-card:hover{border-color:#3e7a5c;transform:translateY(-1px)}
+.otb-card.built{border-left:4px solid #f0c95a}
+.otb-card.lane{border-left:4px solid #2f7a58;background:#08170f}
+.otb-row1{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.otb-label{font-size:12px;font-weight:700;color:#a9c3b4;letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.otb-pill{font-size:11px;font-weight:800;letter-spacing:1px;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.otb-pill.BUILDING{background:#7be0a8;color:#06231a}
+.otb-pill.FULL{background:#f0c95a;color:#2a1f00}
+.otb-pill.OVERBOOKED{background:#f07a5a;color:#2a0a00}
+.otb-pill.OPEN{background:transparent;color:#7be0a8;border:1px solid #2f7a58}
+.otb-route{font-family:"Space Grotesk",Inter,sans-serif;font-size:19px;font-weight:700;line-height:1.2;color:#fff;overflow-wrap:break-word;hyphens:none}
+.otb-route span{color:#f0c95a;margin:0 2px;font-weight:500}
+.otb-who{font-size:13px;color:#a9c3b4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.otb-bar{height:8px;border-radius:4px;background:#163024;overflow:hidden}
+.otb-fill{height:100%;border-radius:4px;background:#7be0a8;transition:width .6s ease}
+.otb-card.built .otb-fill{background:linear-gradient(90deg,#c99a2a,#f0c95a)}
+.otb-fill.OVERBOOKED{background:#f07a5a!important}
+.otb-stalls{font-size:13px;color:#cfe0d6;white-space:nowrap}
+.otb-stalls b{color:#fff;font-size:15px}
+.otb-more{margin-top:12px;background:transparent;border:1px solid #2c4a3a;color:#a9c3b4;border-radius:10px;padding:9px 14px;font:700 13px Inter,sans-serif;cursor:pointer}
+.otb-empty{color:#a9c3b4;font-size:14px;padding:8px 0}
+@keyframes otb-pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@media (max-width:760px){
+  .otb{padding:14px 0 12px;border-radius:14px}
+  .otb-top{padding:0 14px}
+  .otb-grid{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:14px;gap:10px;padding:2px 14px 6px;-webkit-overflow-scrolling:touch}
+  .otb-card{flex:0 0 78%;scroll-snap-align:start}
+  .otb-more{display:none}
+  .otb-meta{font-size:13px;gap:12px}
 }
-@media (prefers-reduced-motion:reduce){.dep-dot,.dep-c.f{animation:none}}
+@media (prefers-reduced-motion:reduce){.otb-dot{animation:none}.otb-card{transition:none}}
 `;
-
-const reduced = typeof window !== "undefined" && window.matchMedia
-  ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  : false;
-
-function pad(text, len) {
-  const t = String(text || "").toUpperCase().replace(/\s+/g, " ").trim();
-  return t.length > len ? t.slice(0, len - 1) + "." : t.padEnd(len, " ");
-}
-
-// One split-flap word. When `text` changes, each cell flips through random
-// characters and settles left to right.
-function Flap({ text, len, tone = "white" }) {
-  const target = pad(text, len);
-  // Start blank so the board flips in on first load.
-  const [shown, setShown] = useState(() => (reduced ? target : pad("", len)));
-  const [flipping, setFlipping] = useState(() => new Set());
-  const prev = useRef(reduced ? target : pad("", len));
-
-  useEffect(() => {
-    if (prev.current === target) return;
-    prev.current = target;
-    if (reduced) { setShown(target); return; }
-    let tick = 0;
-    const settleAt = (i) => 3 + i; // ticks before cell i settles
-    const id = setInterval(() => {
-      tick += 1;
-      let done = true;
-      const flips = new Set();
-      const next = target.split("").map((ch, i) => {
-        if (tick >= settleAt(i)) return ch;
-        done = false;
-        flips.add(i);
-        return ch === " " && tick % 2 ? " " : FLAP_CHARS[(Math.random() * FLAP_CHARS.length) | 0];
-      }).join("");
-      setShown(next);
-      setFlipping(flips);
-      if (done) { clearInterval(id); setFlipping(new Set()); }
-    }, 55);
-    return () => clearInterval(id);
-  }, [target]);
-
-  return (
-    <div className={`dep-cells dep-${tone}`} aria-label={String(text || "")}>
-      {shown.split("").map((ch, i) => (
-        <span key={i} className={`dep-c${flipping.has(i) ? " f" : ""}`} aria-hidden="true">{ch === " " ? "\u00a0" : ch}</span>
-      ))}
-    </div>
-  );
-}
-
-const STATUS_CLASS = { BUILDING: "building", FULL: "full", OVERBOOKED: "over", OPEN: "open" };
 
 function fmt(n) {
   const v = Number(n) || 0;
   return Number.isInteger(v) ? String(v) : v.toFixed(1);
 }
 
-function usePhone() {
-  const q = "(max-width: 560px)";
-  const get = () => (typeof window !== "undefined" && window.matchMedia ? window.matchMedia(q).matches : false);
-  const [m, setM] = useState(get);
+// rows: [{ id, kind:"built"|"lane", label, from, to, booked, capacity, who, status, title, onClick }]
+export default function Departures({ rows }) {
+  const [showAll, setShowAll] = useState(false);
+  const gridRef = useRef(null);
+  const built = rows.filter((r) => r.kind === "built");
+  const lanes = useMemo(
+    () => rows.filter((r) => r.kind === "lane").slice().sort((a, b) => (Number(b.booked) || 0) - (Number(a.booked) || 0)),
+    [rows]
+  );
+  const ordered = [...built, ...lanes];
+  const isPhone = typeof window !== "undefined" && window.innerWidth <= 760;
+  const visible = showAll || isPhone ? ordered : ordered.slice(0, DESKTOP_LIMIT);
+  // When loads arrive (or one is added), show the strip from the first card.
   useEffect(() => {
-    if (!window.matchMedia) return;
-    const mq = window.matchMedia(q);
-    const on = () => setM(mq.matches);
-    mq.addEventListener ? mq.addEventListener("change", on) : mq.addListener(on);
-    return () => (mq.removeEventListener ? mq.removeEventListener("change", on) : mq.removeListener(on));
-  }, []);
-  return m;
-}
-
-// rows: [{ id, kind:"built"|"lane", from, to, booked, capacity, who, status, onClick }]
-export default function Departures({ rows, now = new Date() }) {
-  const pages = useMemo(() => {
-    const out = [];
-    for (let i = 0; i < rows.length; i += ROWS_PER_PAGE) out.push(rows.slice(i, i + ROWS_PER_PAGE));
-    return out.length ? out : [[]];
-  }, [rows]);
-  const [page, setPage] = useState(0);
-  const [hover, setHover] = useState(false);
-  const phone = usePhone();
-
-  useEffect(() => { if (page >= pages.length) setPage(0); }, [pages.length, page]);
-  useEffect(() => {
-    if (pages.length < 2 || hover) return;
-    const id = setInterval(() => setPage((p) => (p + 1) % pages.length), PAGE_MS);
-    return () => clearInterval(id);
-  }, [pages.length, hover]);
-
-  const current = pages[page] || [];
-  // Keep the board a steady height: pad the page with blank rows.
-  const padded = rows.length ? [...current, ...Array(Math.max(0, Math.min(ROWS_PER_PAGE, rows.length) - current.length)).fill(null)] : [];
-  const building = rows.filter((r) => r.kind === "built").length;
-  const lanes = rows.filter((r) => r.kind === "lane").length;
+    if (gridRef.current) gridRef.current.scrollLeft = 0;
+  }, [built.length]);
 
   return (
-    <section className="dep" onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} aria-label="Departures — loads being worked on">
+    <section className="otb" aria-label="Loads being worked on">
       <style>{CSS}</style>
-      <div className="dep-top">
-        <div className="dep-ttl"><span className="dep-dot" />DEPARTURES</div>
-        <div className="dep-meta">
-          <span><b>{building}</b> building</span>
-          <span><b>{lanes}</b> lanes open</span>
-          <span className="dep-hide-sm">{now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</span>
+      <div className="otb-top">
+        <div className="otb-ttl"><span className="otb-dot" />ON THE BOARD</div>
+        <div className="otb-meta">
+          <span><b>{built.length}</b> building</span>
+          <span><b>{lanes.length}</b> lanes open</span>
         </div>
       </div>
-      {phone ? (
-        <div className="dep-list">
-          {!rows.length && <div className="dep-empty">No loads building and no open lanes right now.</div>}
-          {padded.map((r, i) => (
-            <div key={`${page}-${i}`} className="dep-prow" onClick={r ? r.onClick : undefined} title={r ? r.title || "" : undefined} aria-hidden={r ? undefined : "true"}>
-              <div className="dep-pstack">
-                <Flap text={r ? r.from : ""} len={14} tone="gold" />
-                <Flap text={r ? r.to : ""} len={14} />
+      {!ordered.length && <div className="otb-empty" style={{ padding: "0 14px" }}>No loads building and no open lanes right now.</div>}
+      <div className="otb-grid" ref={gridRef}>
+        {visible.map((r) => {
+          const cap = Number(r.capacity) || 0;
+          const pct = cap ? Math.min(100, (Number(r.booked) / cap) * 100) : 0;
+          return (
+            <button key={r.id} className={`otb-card ${r.kind}`} onClick={r.onClick} title={r.title || ""}>
+              <div className="otb-row1">
+                <span className="otb-label">{r.kind === "built" ? r.label || "Load" : "Open lane"}</span>
+                <span className={`otb-pill ${r.status}`}>{r.status === "OVERBOOKED" ? "OVER" : r.status}</span>
               </div>
-              <div className="dep-pside">
-                {r && <span className={`dep-pill ${STATUS_CLASS[r.status] || "open"}`}>{r.status}</span>}
-                {r && <span className="dep-pstall">{r.capacity ? `${fmt(r.booked)} / ${fmt(r.capacity)}` : fmt(r.booked)}</span>}
+              <div className="otb-route">{r.from}{" "}<span>→</span>{" "}{r.to}</div>
+              <div className="otb-bar"><div className={`otb-fill ${r.status}`} style={{ width: `${pct}%` }} /></div>
+              <div className="otb-row1">
+                <span className="otb-stalls"><b>{fmt(r.booked)}</b>{cap ? ` of ${fmt(cap)} stalls` : " stalls"}</span>
+                <span className="otb-who">{r.who}</span>
               </div>
-            </div>
-          ))}
-        </div>
-      ) : (
-      <div className="dep-grid">
-        <div className="dep-h">FROM</div>
-        <div className="dep-h">TO</div>
-        <div className="dep-h dep-hide-sm">STALLS</div>
-        <div className="dep-h dep-hide-md">DRIVER / DATE</div>
-        <div className="dep-h">STATUS</div>
-        {!rows.length && <div className="dep-empty">No loads building and no open lanes right now.</div>}
-        {padded.map((r, i) =>
-          r ? (
-            <div key={`${page}-${i}`} className="dep-row" onClick={r.onClick} title={r.title || ""}>
-              <div><Flap text={r.from} len={11} tone="gold" /></div>
-              <div><Flap text={r.to} len={13} /></div>
-              <div className="dep-hide-sm"><Flap text={r.capacity ? `${fmt(r.booked)}/${fmt(r.capacity)}` : fmt(r.booked)} len={7} tone="dim" /></div>
-              <div className="dep-hide-md"><Flap text={r.who || "—"} len={12} tone="dim" /></div>
-              <div><span className={`dep-pill ${STATUS_CLASS[r.status] || "open"}`}>{r.status}</span></div>
-            </div>
-          ) : (
-            <div key={`${page}-blank-${i}`} className="dep-row" aria-hidden="true">
-              <div><Flap text="" len={11} /></div>
-              <div><Flap text="" len={13} /></div>
-              <div className="dep-hide-sm"><Flap text="" len={7} /></div>
-              <div className="dep-hide-md"><Flap text="" len={12} /></div>
-              <div />
-            </div>
-          )
-        )}
+            </button>
+          );
+        })}
       </div>
+      {!isPhone && ordered.length > DESKTOP_LIMIT && (
+        <button className="otb-more" onClick={() => setShowAll((v) => !v)}>
+          {showAll ? "Show less" : `Show all ${ordered.length}`}
+        </button>
       )}
-      <div className="dep-foot">
-        <span>Tap a row to open it</span>
-        {pages.length > 1 && (
-          <div className="dep-pages">
-            {pages.map((_, i) => (
-              <button key={i} className={`dep-pg${i === page ? " on" : ""}`} onClick={() => setPage(i)} aria-label={`Page ${i + 1}`} />
-            ))}
-          </div>
-        )}
-      </div>
     </section>
   );
 }

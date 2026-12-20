@@ -200,3 +200,26 @@ export function placeGroupFrom(layout, startSpot, horses) {
   }
   return { layout: L, unplaced };
 }
+
+// Side-by-side sex check: a colt / stallion / ridgling must not ride in the
+// stall next to a filly or mare (a box stall has a partition, so it's fine).
+const MALE = new Set(["colt", "stallion", "ridgling"]);
+const FEMALE = new Set(["filly", "mare"]);
+export function sexConflicts(layout) {
+  const out = [];
+  for (const pair of pairsOf(layout.trailer)) {
+    if (layout.boxes.includes(pairKey(pair))) continue;
+    const a = layout.slots[pair[0]], b = layout.slots[pair[1]];
+    if (!a || !b) continue;
+    const sa = String(a.sex || "").toLowerCase(), sb = String(b.sex || "").toLowerCase();
+    if ((MALE.has(sa) && FEMALE.has(sb)) || (FEMALE.has(sa) && MALE.has(sb))) {
+      out.push({ pair, a, b });
+    }
+  }
+  return out;
+}
+
+// The pair a stall belongs to (null for 7B / 11).
+export function pairOfSpot(spot, trailer = "standard") {
+  return pairsOf(trailer).find((p) => p.includes(spot)) || null;
+}

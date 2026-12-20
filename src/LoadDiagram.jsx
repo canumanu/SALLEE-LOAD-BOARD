@@ -4,6 +4,7 @@
 import React, { useMemo, useState } from "react";
 import {
   TRAILERS, pairKey, emptyLayout, autoPlace, unplacedHorses, toggleBox, isBox, syncLayout, placeGroupFrom,
+  sexConflicts, pairOfSpot,
 } from "./trailerLayout.js";
 
 const SEXES = ["", "Colt", "Filly", "Mare", "Gelding", "Stallion", "Ridgling"];
@@ -88,9 +89,28 @@ export default function LoadDiagramModal({ load, horses, orders = [], initialLay
     if (!h) return;
     const L = { ...layout, slots: { ...layout.slots }, boxes: [...layout.boxes] };
     const from = spotOf(key);
+    const pair = pairOfSpot(spot, L.trailer);
+    // A boxed pair is one stall: its horse always sits in the first spot.
+    if (pair && L.boxes.includes(pairKey(pair))) spot = pair[0];
+    // A horse that needs a box, dropped on a plain pair -> join the pair into a box.
+    if (pair && isBox(h) && !L.boxes.includes(pairKey(pair))) {
+      const other = pair.find((x) => x !== spot);
+      const bumped = L.slots[other];
+      if (bumped && bumped.key !== key) {
+        delete L.slots[other];
+        // the partner goes back where the box horse came from (if that's free), else to the orders list
+        if (from && from !== spot && from !== other) L.slots[from] = bumped;
+      }
+      L.boxes.push(pairKey(pair));
+      if (spot !== pair[0]) {
+        if (L.slots[pair[0]] && L.slots[pair[0]].key !== key && from && from !== pair[0]) L.slots[from] = L.slots[pair[0]];
+        delete L.slots[spot];
+        spot = pair[0];
+      }
+    }
     const there = L.slots[spot];
-    if (from) delete L.slots[from];
-    if (there && there.key !== key && from) L.slots[from] = there; // swap
+    if (from && from !== spot) delete L.slots[from];
+    if (there && there.key !== key && from && from !== spot && !L.slots[from]) L.slots[from] = there; // swap
     L.slots[spot] = h;
     update(L);
     setPicked(null);
@@ -128,6 +148,8 @@ export default function LoadDiagramModal({ load, horses, orders = [], initialLay
   const selected = picked && picked.key ? spotOf(picked.key) : null;
   const selHorse = selected ? layout.slots[selected] : null;
   const placedCount = Object.values(layout.slots).filter(Boolean).length;
+  const conflicts = sexConflicts(layout);
+  const conflictSpots = new Set(conflicts.flatMap((c) => c.pair));
   const usedSpace = Object.values(layout.slots).filter(Boolean).reduce((a, h) => a + (Number(h.stall) || 0), 0);
 
   function onDropSpot(e, spot) {
@@ -143,9 +165,10 @@ export default function LoadDiagramModal({ load, horses, orders = [], initialLay
     const isPicked = h && picked && picked.key === h.key;
     const target = picked && (!h || h.key !== picked.key);
     const wrongSize = h && !boxed && isBox(h);
+    const sexClash = h && conflictSpots.has(spot);
     return (
       <div
-        className={`ld-stall${h ? " full" : ""}${isPicked ? " picked" : ""}${target ? " target" : ""}${wrongSize ? " wrong" : ""}`}
+        className={`ld-stall${h ? " full" : ""}${isPicked ? " picked" : ""}${target ? " target" : ""}${wrongSize || sexClash ? " wrong" : ""}`}
         onClick={() => clickSpot(spot)}
         onDragOver={(e) => e.preventDefault()}
         onDrop={(e) => onDropSpot(e, spot)}
@@ -157,6 +180,7 @@ export default function LoadDiagramModal({ load, horses, orders = [], initialLay
             <span className="ld-tag">{h.name || "(no name)"}</span>
             <span className="ld-sub">{label} · {fmtStall(h.stall)}{h.sex ? ` · ${h.sex}` : ""}</span>
             {wrongSize && <span className="ld-warn">needs a box</span>}
+            {sexClash && <span className="ld-warn">⚠ {h.sex} beside {h.sex && /colt|stallion|ridgling/i.test(h.sex) ? "a female" : "a male"}</span>}
           </div>
         ) : (
           <span className="ld-plus">{picked ? "↓" : "+"}</span>
@@ -183,6 +207,15 @@ export default function LoadDiagramModal({ load, horses, orders = [], initialLay
 
         <div className="ld-body">
           <div className="ld-truckcol">
+            {conflicts.length > 0 && (
+              <div className="ld-alert" role="alert">
+                {conflicts.map((c) => (
+                  <div key={pairKey(c.pair)}>
+                    ⚠ Stall {c.pair[0]}–{c.pair[1]}: <b>{c.a.name || "horse"}</b> ({c.a.sex}) is beside <b>{c.b.name || "horse"}</b> ({c.b.sex}). Make it a box stall (⇔) or move one.
+                  </div>
+                ))}
+              </div>
+            )}
             <div className="ld-truck">
               <div className="ld-cabrow"><div className="ld-lbl" /><div className="ld-cab"><div className="ld-wind" /><div className="ld-stripe" /></div></div>
               <div className="ld-rows">
@@ -206,9 +239,15 @@ export default function LoadDiagramModal({ load, horses, orders = [], initialLay
                         </button>
                       </div>
                       {boxed ? (
-                        <div className="ld-cells one"><Stall spot={r.pair[0]} label={`${r.pair[0]}+${r.pair[1]} box`} boxed /></div>
+                        <div className="ld-cells one">
+                          <Stall spot={r.pair[0]} label={`${r.pair[0]}+${r.pair[1]} box`} boxed />
+                          <button className="ld-join on" onClick={() => update(toggleBox(layout, r.pair))} title={`Split the box back into stalls ${r.pair[0]} and ${r.pair[1]}`}>⇹ split</button>
+                        </div>
                       ) : (
-                        <div className="ld-cells"><Stall spot={r.pair[0]} label={r.pair[0]} /><Stall spot={r.pair[1]} label={r.pair[1]} /></div>
+                        <div className="ld-cells">
+                          <Stall spot={r.pair[0]} label={r.pair[0]} /><Stall spot={r.pair[1]} label={r.pair[1]} />
+                          <button className="ld-join" onClick={() => update(toggleBox(layout, r.pair))} title={`Join ${r.pair[0]} and ${r.pair[1]} into one box stall`} aria-label={`Make ${r.pair[0]} and ${r.pair[1]} a box stall`}>⇔</button>
+                        </div>
                       )}
                     </div>
                   );
@@ -321,7 +360,12 @@ const LD_CSS = `
 .ld-fixed{font-size:9px;letter-spacing:1.5px;color:#5f8270;text-transform:uppercase;position:relative;z-index:1;background:#06120c;align-self:flex-start;padding-right:4px}
 .ld-box{align-self:flex-start;position:relative;z-index:1;font:700 9px/1 "JetBrains Mono",monospace;letter-spacing:1.5px;padding:4px 6px;border-radius:5px;border:1px solid #2c4a3a;background:#06120c;color:#6f9a85;cursor:pointer}
 .ld-box.on{border-color:#f0c95a;color:#f0c95a}
-.ld-cells{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 8px}
+.ld-cells{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 8px;position:relative}
+.ld-join{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;border:1px solid #2f7a58;background:#06120c;color:#7be0a8;font-size:13px;cursor:pointer;z-index:2;padding:0;display:flex;align-items:center;justify-content:center}
+.ld-join:hover{border-color:#f0c95a;color:#f0c95a}
+.ld-join.on{left:auto;right:14px;top:6px;transform:none;width:auto;height:auto;border-radius:6px;padding:3px 7px;font:700 9px/1 "JetBrains Mono",monospace;letter-spacing:1px;color:#f0c95a;border-color:#6b5a22}
+.ld-alert{background:#3a1410;border:1px solid #f07a5a;color:#ffd9cf;border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.45;margin-bottom:10px}
+.ld-alert b{color:#fff}
 .ld-cells.one{grid-template-columns:1fr}
 .ld-stall{min-height:56px;border-radius:9px;border:1px solid #1f4231;background:#0a1d14;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color .15s,background .15s;padding:5px;min-width:0}
 .ld-stall:hover{border-color:#3e7a5c}
