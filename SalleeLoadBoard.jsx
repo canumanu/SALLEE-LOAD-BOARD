@@ -1,7 +1,10 @@
 import React, { useState, useEffect, useMemo, useRef } from "react";
+import Departures from "./src/Departures.jsx";
 import OrderForm from "./src/OrderForm.jsx";
 import { fetchAppOrders, createAppOrder, updateAppOrder, markCompleted, markCanceled } from "./src/sharepoint.js";
-import { fetchBuiltLoads, createBuiltLoad, updateBuiltLoad, deleteBuiltLoad, setBuiltLoadJobRef } from "./src/builtLoads.js";
+import { fetchBuiltLoads, createBuiltLoad, updateBuiltLoad, deleteBuiltLoad, setBuiltLoadJobRef, hasLayoutColumn, setBuiltLoadLayout } from "./src/builtLoads.js";
+import LoadDiagramModal from "./src/LoadDiagram.jsx";
+import { parseLayout, horsesFromOrders, layoutLines } from "./src/trailerLayout.js";
 import { fetchDispatchDrivers, dispatchDriverLabel, fetchJobsFor, linkJobToLoad, createJobForLoad } from "./src/dispatchLink.js";
 import { toIsoDate } from "./src/voiceParse.js";
 import { canListen, listenOnce, say, isYes, isNo, stopListening } from "./src/speech.js";
@@ -38,6 +41,18 @@ function generateId() {
 const SNAPSHOT_ORDERS = [];
 
 const DEFAULT_CAPACITY = 21;
+
+// Phone fixes for the page header (the rest of the page is styled inline).
+const LB_PHONE_CSS = `
+@media (max-width:760px){
+  .lb-head{padding:16px 14px 0!important}
+  .lb-head>div:first-child{flex-wrap:wrap;gap:14px}
+  .lb-actions{flex-wrap:wrap;width:100%;gap:8px!important;align-items:center!important}
+  .lb-actions>button{flex:1 1 auto;padding:11px 12px!important}
+  .lb-clock{display:none}
+  .lb-stats{flex-wrap:wrap;gap:6px 16px!important;font-size:12px!important}
+  .lb-pad{padding:14px 14px 0!important}
+}`;
 const STALL_UNIT = 1.5;
 
 const TRACK_ADDRESSES = {
@@ -1023,7 +1038,7 @@ function prettyTripDate(v) {
   return new Date(y, m - 1, d).toLocaleDateString(undefined, { weekday: "short", month: "numeric", day: "numeric" });
 }
 
-function CreatedLoadRow({ load, resolvedOrders, capacity, onClick, onDelete, onLink, localOnly }) {
+function CreatedLoadRow({ load, resolvedOrders, capacity, onClick, onDelete, onLink, onDiagram, localOnly }) {
   const booked = stallsBooked({ orders: resolvedOrders });
   const status = statusFor(booked, capacity);
   const s = STATUS_STYLE[status];
@@ -1076,6 +1091,18 @@ function CreatedLoadRow({ load, resolvedOrders, capacity, onClick, onDelete, onL
         >
           {s.label}
         </span>
+        {onDiagram && (
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              onDiagram();
+            }}
+            title={load.layout ? "Load diagram (saved)" : "Load diagram — where each horse rides"}
+            style={{ ...btnSmall, width: 28, height: 28, fontSize: 13, color: load.layout ? "#7be0a8" : undefined }}
+          >
+            🗺
+          </button>
+        )}
         {onLink && (
           <button
             onClick={(e) => {
@@ -1506,6 +1533,7 @@ export default function SalleeLoadBoard({ demoMode = true, account = null, onSig
   const { drivers: dispatchDrivers, error: driversError } = useDispatchDrivers(appOrdersEnabled);
   const [voiceOpen, setVoiceOpen] = useState(false);
   const [findOpen, setFindOpen] = useState(false);
+  const [diagramFor, setDiagramFor] = useState(null); // { load, layoutColumn }
   const [linkOffer, setLinkOffer] = useState(null);
   const [uploading, setUploading] = useState(false);
 
@@ -1708,6 +1736,49 @@ export default function SalleeLoadBoard({ demoMode = true, account = null, onSig
     }
   }
 
+  // ---- Load diagram ----
+  const LOCAL_LAYOUTS_KEY = "sallee-load-board:layouts:v1";
+  function localLayouts() {
+    try {
+      return JSON.parse(localStorage.getItem(LOCAL_LAYOUTS_KEY) || "{}") || {};
+    } catch {
+      return {};
+    }
+  }
+  function layoutFor(load) {
+    return parseLayout(load.layout) || parseLayout(localLayouts()[load.id]) || null;
+  }
+  async function openDiagram(load) {
+    const layoutColumn = load._spItemId ? await hasLayoutColumn() : false;
+    setDiagramFor({ load, layoutColumn });
+  }
+  async function saveDiagram(load, layout, layoutColumn) {
+    const json = JSON.stringify(layout);
+    if (load._spItemId && layoutColumn) {
+      try {
+        await setBuiltLoadLayout(load._spItemId, json);
+        setSpLoads((prev) => prev.map((l) => (l._spItemId === load._spItemId ? { ...l, layout: json } : l)));
+        return;
+      } catch (err) {
+        alert(describeLoadsError(err, "Couldn't save the diagram"));
+        throw err;
+      }
+    }
+    if (!load._spItemId) {
+      setLocalLoads((prev) => prev.map((l) => (l.id === load.id ? { ...l, layout: json } : l)));
+      return;
+    }
+    // shared load but no Layout column yet: keep it on this computer
+    const all = localLayouts();
+    all[load.id] = json;
+    try {
+      localStorage.setItem(LOCAL_LAYOUTS_KEY, JSON.stringify(all));
+    } catch {
+      // ignore
+    }
+    setSpLoads((prev) => prev.slice());
+  }
+
   const loadsStorageNote = spActive
     ? "Saved to the shared Built Loads list — everyone signed in sees it, and it can be linked to a Dispatch Board job card."
     : loadsMode === "missing"
@@ -1815,6 +1886,35 @@ export default function SalleeLoadBoard({ demoMode = true, account = null, onSig
     return () => clearInterval(id);
   }, []);
 
+  const departureRows = useMemo(() => {
+    const shortDate = (d) => {
+      const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || "");
+      return m ? `${m[2]}/${m[3]}` : (d || "");
+    };
+    const built = [...createdLoads, ...browserOnlyLoads].map((cl) => {
+      const os = (cl.orderIds || []).map((id) => ordersById.get(id)).filter(Boolean);
+      const booked = os.reduce((sum, o) => sum + (Number(o.stallSpace) || 0), 0);
+      const capacity = Number(cl.capacity) || DEFAULT_CAPACITY;
+      const status = booked > capacity ? "OVERBOOKED" : booked >= capacity ? "FULL" : "BUILDING";
+      const who = [cl.driver, shortDate(cl.tripDate)].filter(Boolean).join(" ");
+      return {
+        id: `b-${cl.id}`, kind: "built", from: cl.origin || "?", to: cl.destination || "?",
+        booked, capacity, who: who || cl.label, status,
+        title: `${cl.label || "Load"} — open the load diagram`,
+        onClick: () => openDiagram(cl),
+      };
+    });
+    const lanes = allLoads.map((l) => ({
+      id: `l-${l.key}`, kind: "lane", from: l.origin, to: l.destination,
+      booked: stallsBooked(l), capacity: getCapacity(l.key),
+      who: `${l.orders.length} REQ${l.orders.length === 1 ? "" : "S"}`, status: "OPEN",
+      title: "Open this lane",
+      onClick: () => setSelectedKey(l.key),
+    }));
+    return [...built, ...lanes];
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [createdLoads, browserOnlyLoads, ordersById, allLoads, capacities]);
+
   const totalActive = openPool.length;
   const totalStalls = openPool.reduce((s, o) => s + (Number(o.stallSpace) || 0), 0);
 
@@ -1827,7 +1927,8 @@ export default function SalleeLoadBoard({ demoMode = true, account = null, onSig
         fontFamily: "Arial, Helvetica, sans-serif",
       }}
     >
-      <div style={{ padding: "26px 26px 0 26px" }}>
+      <style>{LB_PHONE_CSS}</style>
+      <div className="lb-head" style={{ padding: "26px 26px 0 26px" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: 12 }}>
           <div>
             <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
@@ -1853,8 +1954,8 @@ export default function SalleeLoadBoard({ demoMode = true, account = null, onSig
               LOAD BOARD
             </div>
           </div>
-          <div style={{ display: "flex", alignItems: "flex-start", gap: 16 }}>
-            <div style={{ textAlign: "right", fontFamily: "ui-monospace, monospace" }}>
+          <div className="lb-actions" style={{ display: "flex", alignItems: "flex-start", gap: 16 }}>
+            <div className="lb-clock" style={{ textAlign: "right", fontFamily: "ui-monospace, monospace" }}>
               <div style={{ fontSize: 22, fontWeight: 700, color: "#f0c95a" }}>
                 {now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })}
               </div>
@@ -1957,7 +2058,7 @@ export default function SalleeLoadBoard({ demoMode = true, account = null, onSig
           </div>
         </div>
 
-        <div style={{ display: "flex", gap: 22, marginTop: 18, fontFamily: "ui-monospace, monospace", fontSize: 13, color: "#8fae9c" }}>
+        <div className="lb-stats" style={{ display: "flex", gap: 22, marginTop: 18, fontFamily: "ui-monospace, monospace", fontSize: 13, color: "#8fae9c" }}>
           <div><span style={{ color: "#f0c95a", fontWeight: 800 }}>{totalActive}</span> open requests</div>
           <div><span style={{ color: "#f0c95a", fontWeight: 800 }}>{filteredLoads.length}</span> loads building</div>
           <div><span style={{ color: "#f0c95a", fontWeight: 800 }}>{totalStalls}</span> stalls requested</div>
@@ -1977,6 +2078,10 @@ export default function SalleeLoadBoard({ demoMode = true, account = null, onSig
             <div>synced {new Date(syncedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</div>
           )}
         </div>
+      </div>
+
+      <div className="lb-pad" style={{ padding: "18px 26px 0 26px" }}>
+        <Departures rows={departureRows} now={now} />
       </div>
 
       <div style={{ marginTop: 18 }}>
@@ -2147,6 +2252,7 @@ export default function SalleeLoadBoard({ demoMode = true, account = null, onSig
                   onClick={() => setEditingLoad({ load: cl })}
                   onDelete={() => handleDeleteCreatedLoad(cl.id)}
                   onLink={isShared ? () => offerLink(cl) : null}
+                  onDiagram={() => openDiagram({ ...cl, layout: cl.layout || (localLayouts()[cl.id] || "") })}
                   localOnly={spActive && !isShared}
                 />
               );
@@ -2185,6 +2291,24 @@ export default function SalleeLoadBoard({ demoMode = true, account = null, onSig
           onSave={handleSaveCreatedLoad}
           onDelete={() => editingLoad.load && handleDeleteCreatedLoad(editingLoad.load.id)}
           onClose={() => setEditingLoad(null)}
+        />
+      )}
+
+      {diagramFor && (
+        <LoadDiagramModal
+          load={diagramFor.load}
+          horses={horsesFromOrders(diagramFor.load.orderIds.map((id) => ordersById.get(id)).filter(Boolean))}
+          orders={diagramFor.load.orderIds.map((id) => ordersById.get(id)).filter(Boolean)}
+          initialLayout={layoutFor(diagramFor.load)}
+          saveNote={
+            diagramFor.load._spItemId && !diagramFor.layoutColumn
+              ? "This diagram saves on this computer only — add a “Layout” column (Multiple lines of text) to the Built Loads list to share diagrams with everyone and the Dispatch Board."
+              : !diagramFor.load._spItemId
+              ? "This load is only in this browser, so its diagram is too."
+              : ""
+          }
+          onSave={(layout) => saveDiagram(diagramFor.load, layout, diagramFor.layoutColumn)}
+          onClose={() => setDiagramFor(null)}
         />
       )}
 
