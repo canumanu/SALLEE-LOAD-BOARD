@@ -1898,8 +1898,8 @@ export default function SalleeLoadBoard({ demoMode = true, account = null, onSig
       const status = booked > capacity ? "OVERBOOKED" : booked >= capacity ? "FULL" : "BUILDING";
       const who = [cl.driver, shortDate(cl.tripDate)].filter(Boolean).join(" ");
       return {
-        id: `b-${cl.id}`, kind: "built", from: cl.origin || "?", to: cl.destination || "?",
-        booked, capacity, who: who || cl.label, status,
+        id: `b-${cl.id}`, kind: "built", label: cl.label, from: cl.origin || "?", to: cl.destination || "?",
+        booked, capacity, who: who || "No driver yet", status,
         title: `${cl.label || "Load"} — open the load diagram`,
         onClick: () => openDiagram(cl),
       };
@@ -1907,7 +1907,7 @@ export default function SalleeLoadBoard({ demoMode = true, account = null, onSig
     const lanes = allLoads.map((l) => ({
       id: `l-${l.key}`, kind: "lane", from: l.origin, to: l.destination,
       booked: stallsBooked(l), capacity: getCapacity(l.key),
-      who: `${l.orders.length} REQ${l.orders.length === 1 ? "" : "S"}`, status: "OPEN",
+      who: `${l.orders.length} request${l.orders.length === 1 ? "" : "s"}`, status: "OPEN",
       title: "Open this lane",
       onClick: () => setSelectedKey(l.key),
     }));
@@ -2081,7 +2081,7 @@ export default function SalleeLoadBoard({ demoMode = true, account = null, onSig
       </div>
 
       <div className="lb-pad" style={{ padding: "18px 26px 0 26px" }}>
-        <Departures rows={departureRows} now={now} />
+        <Departures rows={departureRows} />
       </div>
 
       <div style={{ marginTop: 18 }}>
