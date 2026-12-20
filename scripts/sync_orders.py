@@ -537,6 +537,16 @@ def main():
             indent=2,
         )
 
+    # New-order email alerts (RSS feed for Power Automate) -- see
+    # scripts/order_alerts.py and NOTIFICATIONS_SETUP.md. Never breaks the sync.
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from order_alerts import update_alerts
+
+        update_alerts(orders)
+    except Exception as e:
+        print(f"WARNING: new-order alerts skipped ({e})", file=sys.stderr)
+
     print(
         f"Synced {len(orders)} active orders to {output_path} "
         f"({len(app_orders)} entered in the app, {len(orders) - len(app_orders)} from the spreadsheet)"
