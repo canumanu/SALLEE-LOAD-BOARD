@@ -2,9 +2,9 @@
   "name": "sallee-load-board",
   "private": true,
   "version": "1.0.0",
-  "description": "Sallee Horse Vans load board — React app, no framework beyond esbuild for bundling.",
+  "description": "Sallee Horse Vans load board \u2014 React app, no framework beyond esbuild for bundling.",
   "scripts": {
-    "build": "esbuild src/main.jsx --bundle --minify --loader:.jsx=jsx --define:process.env.NODE_ENV='\"production\"' --outfile=bundle.js"
+    "build": "esbuild src/main.jsx --bundle --minify --loader:.jsx=jsx --define:process.env.NODE_ENV='\"production\"' --outfile=bundle.js && node scripts/stamp-bundle.js"
   },
   "dependencies": {
     "react": "^19.2.8",
