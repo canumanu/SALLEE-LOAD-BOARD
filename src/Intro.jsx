@@ -73,6 +73,7 @@ const CSS = `
 .sri-glass::before{content:"";position:absolute;inset:0;padding:1px;background:linear-gradient(135deg,rgba(123,224,168,.55),rgba(123,224,168,.08) 40%,rgba(240,201,90,.35));
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
   clip-path:inherit;pointer-events:none}
+.sri-hello{font-family:"Space Grotesk",Inter,sans-serif;font-weight:500;font-size:clamp(20px,2.2vw,32px);color:#eef5f0;margin-top:-6px}
 .sri-titlewrap{display:flex;gap:18px;align-items:stretch}
 .sri-bar{width:4px;border-radius:2px;background:linear-gradient(#f0c95a,#f0c95a33);box-shadow:0 0 12px rgba(240,201,90,.6)}
 .sri-titlebox{padding:14px 26px 18px}
@@ -128,7 +129,7 @@ function usePhone() {
   return p;
 }
 
-export default function Intro({ onDone }) {
+export default function Intro({ onDone, greeting = "" }) {
   const firedRef = useRef(false);
   const [exiting, setExiting] = useState(false);
   const phone = usePhone();
@@ -261,6 +262,7 @@ export default function Intro({ onDone }) {
 
       <div className="sri-copy">
         <div className="sri-live sri-in" style={{ animationDelay: "0.1s" }}><span className="sri-dot" />SALLEE HORSE VANS · LIVE</div>
+        {greeting && <div className="sri-hello sri-in" style={{ animationDelay: "0.2s" }}>{greeting}</div>}
         <div className="sri-titlewrap sri-in" style={{ animationDelay: "0.25s" }}>
           <div className="sri-bar" />
           <div className="sri-glass sri-titlebox"><div className="sri-title">Load<br />Board</div></div>

@@ -25,11 +25,24 @@ function greeting() {
   return "evening";
 }
 
+// Set just before the Microsoft sign-in redirect, so the opening screen plays
+// when the user comes back signed in (even though this tab already saw it).
+const JUST_SIGNED_IN = "sallee-load-board:just-signed-in";
+function takeJustSignedIn() {
+  try {
+    const v = sessionStorage.getItem(JUST_SIGNED_IN);
+    sessionStorage.removeItem(JUST_SIGNED_IN);
+    return !!v;
+  } catch {
+    return false;
+  }
+}
+const cameBackFromSignIn = takeJustSignedIn();
+
 function Root() {
-  const [introDone, setIntroDone] = useState(!shouldPlayIntro());
+  const [introDone, setIntroDone] = useState(() => !(shouldPlayIntro() || cameBackFromSignIn));
   const [authReady, setAuthReady] = useState(DEMO_MODE);
   const [account, setAccount] = useState(null);
-  const [greeted, setGreeted] = useState(false);
 
   useEffect(() => {
     if (DEMO_MODE) return;
@@ -49,18 +62,8 @@ function Root() {
     };
   }, []);
 
-  useEffect(() => {
-    if (account && !greeted) {
-      const t = setTimeout(() => setGreeted(true), 1300);
-      return () => clearTimeout(t);
-    }
-  }, [account, greeted]);
-
-  if (!introDone) {
-    return <Intro onDone={() => setIntroDone(true)} />;
-  }
-
   if (DEMO_MODE) {
+    if (!introDone) return <Intro onDone={() => setIntroDone(true)} />;
     return <SalleeLoadBoard demoMode account={null} onSignOut={null} />;
   }
 
@@ -82,6 +85,7 @@ function Root() {
         <button
           onClick={() => {
             try {
+              try { sessionStorage.setItem(JUST_SIGNED_IN, "1"); } catch { /* ignore */ }
               signIn();
             } catch (err) {
               alert(err.message);
@@ -104,16 +108,9 @@ function Root() {
     );
   }
 
-  if (!greeted) {
-    const first = (account.name || "").split(" ")[0] || "there";
-    return (
-      <div style={screenWrap}>
-        <div style={{ fontSize: 12, letterSpacing: 6, color: "#e8c96a", fontWeight: 800 }}>SALLEE HORSE VANS</div>
-        <div style={{ fontSize: 28, fontWeight: 900 }}>
-          Good {greeting()}, {first}
-        </div>
-      </div>
-    );
+  if (!introDone) {
+    const first = (account.name || "").split(" ")[0] || "";
+    return <Intro greeting={`Good ${greeting()}${first ? `, ${first}` : ""}`} onDone={() => setIntroDone(true)} />;
   }
 
   return <SalleeLoadBoard demoMode={false} account={account} onSignOut={signOut} />;
