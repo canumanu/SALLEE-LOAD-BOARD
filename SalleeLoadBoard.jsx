@@ -1904,16 +1904,10 @@ export default function SalleeLoadBoard({ demoMode = true, account = null, onSig
         onClick: () => openDiagram(cl),
       };
     });
-    const lanes = allLoads.map((l) => ({
-      id: `l-${l.key}`, kind: "lane", from: l.origin, to: l.destination,
-      booked: stallsBooked(l), capacity: getCapacity(l.key),
-      who: `${l.orders.length} request${l.orders.length === 1 ? "" : "s"}`, status: "OPEN",
-      title: "Open this lane",
-      onClick: () => setSelectedKey(l.key),
-    }));
-    return [...built, ...lanes];
+    // Only loads actually being built -- open lanes are already in the table below.
+    return built;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [createdLoads, browserOnlyLoads, ordersById, allLoads, capacities]);
+  }, [createdLoads, browserOnlyLoads, ordersById]);
 
   const totalActive = openPool.length;
   const totalStalls = openPool.reduce((s, o) => s + (Number(o.stallSpace) || 0), 0);
@@ -2060,7 +2054,7 @@ export default function SalleeLoadBoard({ demoMode = true, account = null, onSig
 
         <div className="lb-stats" style={{ display: "flex", gap: 22, marginTop: 18, fontFamily: "ui-monospace, monospace", fontSize: 13, color: "#8fae9c" }}>
           <div><span style={{ color: "#f0c95a", fontWeight: 800 }}>{totalActive}</span> open requests</div>
-          <div><span style={{ color: "#f0c95a", fontWeight: 800 }}>{filteredLoads.length}</span> loads building</div>
+          <div><span style={{ color: "#f0c95a", fontWeight: 800 }}>{filteredLoads.length}</span> {filteredLoads.length === 1 ? "lane" : "lanes"} open</div>
           <div><span style={{ color: "#f0c95a", fontWeight: 800 }}>{totalStalls}</span> stalls requested</div>
           {createdLoads.length > 0 && (
             <div><span style={{ color: "#f0c95a", fontWeight: 800 }}>{createdLoads.length}</span> {createdLoads.length === 1 ? "load" : "loads"} created</div>
