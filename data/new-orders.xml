@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>Sallee Load Board — new orders</title>
+<link>https://canumanu.github.io/SALLEE-LOAD-BOARD/</link>
+<atom:link href="https://canumanu.github.io/SALLEE-LOAD-BOARD/data/new-orders.xml" rel="self" type="application/rss+xml" />
+<description>New transport requests added to the Sallee Load Board (spreadsheet or + New Order).</description>
+<lastBuildDate>Sun, 20 Dec 2026 18:25:33 +0000</lastBuildDate>
+<ttl>5</ttl>
+</channel>
+</rss>
