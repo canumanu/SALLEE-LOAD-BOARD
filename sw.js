@@ -7,7 +7,7 @@
    updates keep working exactly as before. Matches the same pattern used
    on the Sallee Dispatch Board. */
 
-const CACHE_NAME = "sallee-load-board-shell-v1";
+const CACHE_NAME = "sallee-load-board-shell-v2";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -57,7 +57,10 @@ self.addEventListener("fetch", (event) => {
   if (req.mode === "navigate") {
     // Loading the app itself: prefer the network (fresh code), fall back to
     // the cached shell only when offline.
-    event.respondWith(fetch(req).catch(() => caches.match("./index.html")));
+    // cache: "no-cache" makes the browser re-check with GitHub every time
+    // (cheap -- usually a "not modified" reply), so a new upload, with its
+    // new bundle.js?v=... stamp, shows up on the very next open.
+    event.respondWith(fetch(req, { cache: "no-cache" }).catch(() => caches.match("./index.html")));
     return;
   }
 
