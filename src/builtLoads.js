@@ -31,6 +31,7 @@ const FIELD_DISPLAY_NAMES = {
   orderIds: "OrderIds",
   jobRef: "JobRef",
   status: "Status",
+  layout: "Layout", // load diagram (JSON) -- optional column; see LoadDiagram.jsx
 };
 const NUMBER_FIELDS = new Set(["capacity", "stalls"]);
 
@@ -74,7 +75,8 @@ async function resolveColumnMap() {
       if (byDisplayName[displayName]) map[ourKey] = byDisplayName[displayName];
       else missing.push(displayName);
     }
-    if (missing.length) {
+    const optional = new Set(["Layout"]);
+    if (missing.some((m) => !optional.has(m))) {
       console.warn(
         `Built Loads list is missing expected column(s): ${missing.join(", ")}. ` +
           `Check setup/Built_Loads_list_template.xlsx was imported with every column intact.`
@@ -102,6 +104,7 @@ function loadToFields(load, colMap) {
     orderIds: (load.orderIds || []).join(","),
     jobRef: load.jobRef || "",
     status: load.status || "Active",
+    layout: load.layout ? (typeof load.layout === "string" ? load.layout : JSON.stringify(load.layout)) : "",
   };
   const fields = { Title: (load.label || "Load").slice(0, 255) };
   for (const [ourKey, val] of Object.entries(values)) {
@@ -140,6 +143,7 @@ function itemToLoad(item, colMap) {
     orderIds: ids,
     jobRef: String(get("jobRef") || ""),
     status: String(get("status") || "Active"),
+    layout: String(get("layout") || ""),
     createdBy: (item.createdBy && item.createdBy.user && item.createdBy.user.displayName) || "",
   };
 }
@@ -200,4 +204,29 @@ export async function deleteBuiltLoad(spItemId) {
   const listId = await getListId();
   const sid = await resolveSite();
   await graphFetch(`/sites/${sid}/lists/${listId}/items/${spItemId}`, { method: "DELETE" });
+}
+
+// Whether the Built Loads list has the optional "Layout" column (load diagrams).
+export async function hasLayoutColumn() {
+  try {
+    const colMap = await resolveColumnMap();
+    return !!colMap.layout;
+  } catch {
+    return false;
+  }
+}
+
+export async function setBuiltLoadLayout(spItemId, layout) {
+  const listId = await getListId();
+  const colMap = await resolveColumnMap();
+  const sid = await resolveSite();
+  if (!colMap.layout) {
+    const err = new Error("The Built Loads list has no Layout column");
+    err.code = "NO_LAYOUT_COLUMN";
+    throw err;
+  }
+  await graphFetch(`/sites/${sid}/lists/${listId}/items/${spItemId}/fields`, {
+    method: "PATCH",
+    body: JSON.stringify({ [colMap.layout]: typeof layout === "string" ? layout : JSON.stringify(layout) }),
+  });
 }
