@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-20T18:55:21.656446Z",
+  "syncedAt": "2026-12-20T19:00:22.671785Z",
   "orders": [
     {
       "dateTaken": "2026-12-02",
@@ -776,31 +776,6 @@
         {
           "name": "SUNNY RAY",
           "stallSpace": 1.5
-        }
-      ],
-      "stallSpace": 3.0
-    },
-    {
-      "id": "sp-90",
-      "source": "app",
-      "dateTaken": "2026-12-17",
-      "requestedDates": "READY",
-      "takenBy": "Manu",
-      "requestedBy": "",
-      "origin": "KENTUCKY",
-      "originFarm": "",
-      "originTrainer": "c devaux",
-      "originTrack": "keeneland",
-      "destination": "NEW ORLEANS",
-      "track": "fairgrounds",
-      "destinationTrainer": "c devaux",
-      "destinationFarm": "",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "what ever",
-          "stallSpace": 3.0
         }
       ],
       "stallSpace": 3.0
