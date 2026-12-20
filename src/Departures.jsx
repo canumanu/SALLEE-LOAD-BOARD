@@ -1,7 +1,7 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 // "On the board" strip at the top of the Load Board: one card per load being
-// built (Built Loads) followed by the busiest open lanes. Plain, high-contrast
+// built (Built Loads). Open lanes stay in the table below. Plain, high-contrast
 // cards with a fill bar -- easy to read at a glance on a wall screen or phone.
 
 const DESKTOP_LIMIT = 8;
@@ -59,11 +59,7 @@ export default function Departures({ rows }) {
   const [showAll, setShowAll] = useState(false);
   const gridRef = useRef(null);
   const built = rows.filter((r) => r.kind === "built");
-  const lanes = useMemo(
-    () => rows.filter((r) => r.kind === "lane").slice().sort((a, b) => (Number(b.booked) || 0) - (Number(a.booked) || 0)),
-    [rows]
-  );
-  const ordered = [...built, ...lanes];
+  const ordered = built;
   const isPhone = typeof window !== "undefined" && window.innerWidth <= 760;
   const visible = showAll || isPhone ? ordered : ordered.slice(0, DESKTOP_LIMIT);
   // When loads arrive (or one is added), show the strip from the first card.
@@ -77,11 +73,10 @@ export default function Departures({ rows }) {
       <div className="otb-top">
         <div className="otb-ttl"><span className="otb-dot" />ON THE BOARD</div>
         <div className="otb-meta">
-          <span><b>{built.length}</b> building</span>
-          <span><b>{lanes.length}</b> lanes open</span>
+          <span><b>{built.length}</b> {built.length === 1 ? "load" : "loads"} being built</span>
         </div>
       </div>
-      {!ordered.length && <div className="otb-empty" style={{ padding: "0 14px" }}>No loads building and no open lanes right now.</div>}
+      {!ordered.length && <div className="otb-empty" style={{ padding: "0 14px" }}>No loads being built right now — use “+ Build a Load” to start one.</div>}
       <div className="otb-grid" ref={gridRef}>
         {visible.map((r) => {
           const cap = Number(r.capacity) || 0;
