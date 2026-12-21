@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-21T13:15:33.852750Z",
+  "syncedAt": "2026-12-21T13:20:19.882128Z",
   "orders": [
     {
       "dateTaken": "2026-12-02",
@@ -127,7 +127,7 @@
     },
     {
       "dateTaken": "2026-12-14",
-      "requestedDates": "JANUARY 11TH, 2027",
+      "requestedDates": "JANUARY 10TH, 2027",
       "takenBy": "ALEXXIS",
       "requestedBy": "",
       "origin": "KENTUCKY ",
@@ -148,54 +148,6 @@
       ],
       "stallSpace": 1.5,
       "id": "50dab90194cc"
-    },
-    {
-      "dateTaken": "2026-12-15",
-      "requestedDates": "NEXT AVAILABLE",
-      "takenBy": "ALEXXIS",
-      "requestedBy": "JIMMIE",
-      "origin": "KENTUCKY ",
-      "originFarm": "BALLYRANKIN STUD",
-      "originTrainer": "",
-      "originTrack": "",
-      "destination": "OCALA",
-      "track": "",
-      "destinationTrainer": "",
-      "destinationFarm": "ANDREW PHELAN",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "3 HD",
-          "stallSpace": 9.0
-        }
-      ],
-      "stallSpace": 9.0,
-      "id": "29c03a7280e5"
-    },
-    {
-      "dateTaken": "2026-12-17",
-      "requestedDates": "MON 12/21",
-      "takenBy": "HARRY",
-      "requestedBy": "",
-      "origin": "KENTUCKY ",
-      "originFarm": "",
-      "originTrainer": "C DEVAUX",
-      "originTrack": "KEENELAND",
-      "destination": "NEW ORLEANS",
-      "track": "FAIRGROUNDS",
-      "destinationTrainer": "C DEVAUX",
-      "destinationFarm": "",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "SUPERCHARGER",
-          "stallSpace": 3.0
-        }
-      ],
-      "stallSpace": 3.0,
-      "id": "a5c06c48b9bf"
     },
     {
       "dateTaken": "2026-12-18",
@@ -244,54 +196,6 @@
       ],
       "stallSpace": 3.0,
       "id": "b6c15791f57c"
-    },
-    {
-      "dateTaken": "2026-12-19",
-      "requestedDates": "ASAP",
-      "takenBy": "MANU",
-      "requestedBy": "",
-      "origin": "KENTUCKY ",
-      "originFarm": "",
-      "originTrainer": "M CLEMENT",
-      "originTrack": "TURFWAY",
-      "destination": "SOUTH FLORIDA",
-      "track": "PAYSON PARK",
-      "destinationTrainer": "M CLEMENT",
-      "destinationFarm": "",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "STAND THE RAIN",
-          "stallSpace": 1.5
-        }
-      ],
-      "stallSpace": 1.5,
-      "id": "d19053c9da52"
-    },
-    {
-      "dateTaken": "2026-12-19",
-      "requestedDates": "NEXT AVAILABLE",
-      "takenBy": "SCOTT",
-      "requestedBy": "",
-      "origin": "KENTUCKY ",
-      "originFarm": "",
-      "originTrainer": "K WITTEK ",
-      "originTrack": "TURFWAY",
-      "destination": "FAIRGROUNDS",
-      "track": "FAIRGROUNDS",
-      "destinationTrainer": "K LAROSE",
-      "destinationFarm": "",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "GOATS ON A TREE",
-          "stallSpace": 1.5
-        }
-      ],
-      "stallSpace": 1.5,
-      "id": "612000d67224"
     },
     {
       "id": "sp-20",
