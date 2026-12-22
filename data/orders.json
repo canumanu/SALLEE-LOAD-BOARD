@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-22T20:15:19.755395Z",
+  "syncedAt": "2026-12-22T20:20:20.727502Z",
   "orders": [
     {
       "dateTaken": "2026-12-02",
@@ -388,30 +388,6 @@
       ],
       "stallSpace": 6.0,
       "id": "3ad82565fadb"
-    },
-    {
-      "dateTaken": "2026-12-22",
-      "requestedDates": "SUN 12/27/26",
-      "takenBy": "LESLIE ",
-      "requestedBy": "SUE",
-      "origin": "OCALA",
-      "originFarm": "PENNSTON FARM",
-      "originTrainer": "",
-      "originTrack": "",
-      "destination": "KENTUCKY ",
-      "track": "",
-      "destinationTrainer": "",
-      "destinationFarm": "EQUUS FARM",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "DETERMINED LILLY",
-          "stallSpace": 3.0
-        }
-      ],
-      "stallSpace": 3.0,
-      "id": "eaf2eb5bb8e1"
     },
     {
       "dateTaken": "2026-12-22",
