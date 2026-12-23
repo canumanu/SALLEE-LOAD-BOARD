@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-23T14:25:18.023401Z",
+  "syncedAt": "2026-12-23T14:30:23.247863Z",
   "orders": [
     {
       "dateTaken": "2026-12-02",
@@ -343,7 +343,7 @@
     },
     {
       "dateTaken": "2026-12-22",
-      "requestedDates": "NEXT TRIP",
+      "requestedDates": "NEXT TRIP (NO RUSH) ",
       "takenBy": "DAVID",
       "requestedBy": "",
       "origin": "KENTUCKY ",
