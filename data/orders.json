@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-23T16:00:27.132376Z",
+  "syncedAt": "2026-12-23T16:05:35.886195Z",
   "orders": [
     {
       "dateTaken": "2026-12-02",
@@ -482,7 +482,7 @@
       "requestedDates": "NEXT TRIP",
       "takenBy": "MANU",
       "requestedBy": "HARRY",
-      "origin": "KENTUCKT",
+      "origin": "KENTUCKY ",
       "originFarm": "",
       "originTrainer": "H DE PAZ",
       "originTrack": "KY HORSE CENTER",
@@ -499,7 +499,7 @@
         }
       ],
       "stallSpace": 0,
-      "id": "d1d851b0cc80"
+      "id": "fc71e8cdbb8d"
     },
     {
       "id": "sp-20",
