@@ -5,8 +5,15 @@
 <link>https://canumanu.github.io/SALLEE-LOAD-BOARD/</link>
 <atom:link href="https://canumanu.github.io/SALLEE-LOAD-BOARD/data/new-orders.xml" rel="self" type="application/rss+xml" />
 <description>New transport requests added to the Sallee Load Board (spreadsheet or + New Order).</description>
-<lastBuildDate>Sat, 26 Dec 2026 15:25:16 +0000</lastBuildDate>
+<lastBuildDate>Sat, 26 Dec 2026 15:30:21 +0000</lastBuildDate>
 <ttl>5</ttl>
+<item>
+<title>New order: KENTUCKY → OCALA · 1 horse, 3 stalls, req. MON 12/28</title>
+<link>https://canumanu.github.io/SALLEE-LOAD-BOARD/</link>
+<guid isPermaLink="false">f27df9d02bda-20261226153021</guid>
+<pubDate>Sat, 26 Dec 2026 15:30:21 +0000</pubDate>
+<description>&lt;table&gt;&lt;tr&gt;&lt;td style="padding:2px 12px 2px 0;color:#555"&gt;&lt;b&gt;From&lt;/b&gt;&lt;/td&gt;&lt;td style="padding:2px 0"&gt;KENTUCKY · DELL RIDGE&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="padding:2px 12px 2px 0;color:#555"&gt;&lt;b&gt;To&lt;/b&gt;&lt;/td&gt;&lt;td style="padding:2px 0"&gt;OCALA · NELSON JONES · J VILLAGOMEZ&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="padding:2px 12px 2px 0;color:#555"&gt;&lt;b&gt;Requested dates&lt;/b&gt;&lt;/td&gt;&lt;td style="padding:2px 0"&gt;MON 12/28&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="padding:2px 12px 2px 0;color:#555"&gt;&lt;b&gt;Horses&lt;/b&gt;&lt;/td&gt;&lt;td style="padding:2px 0"&gt;MODEL CITIZEN (3)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="padding:2px 12px 2px 0;color:#555"&gt;&lt;b&gt;Stall space&lt;/b&gt;&lt;/td&gt;&lt;td style="padding:2px 0"&gt;3&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="padding:2px 12px 2px 0;color:#555"&gt;&lt;b&gt;Taken by&lt;/b&gt;&lt;/td&gt;&lt;td style="padding:2px 0"&gt;MANU&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="padding:2px 12px 2px 0;color:#555"&gt;&lt;b&gt;Date taken&lt;/b&gt;&lt;/td&gt;&lt;td style="padding:2px 0"&gt;2026-12-26&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style="padding:2px 12px 2px 0;color:#555"&gt;&lt;b&gt;Entered&lt;/b&gt;&lt;/td&gt;&lt;td style="padding:2px 0"&gt;ORDERS_LIST_2026 spreadsheet&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;p&gt;&lt;a href="https://canumanu.github.io/SALLEE-LOAD-BOARD/"&gt;Open the Load Board&lt;/a&gt;&lt;/p&gt;</description>
+</item>
 <item>
 <title>New order: SOUTH FLORIDA → OAKLAWN · 1 horse, req. NEXT TRIP</title>
 <link>https://canumanu.github.io/SALLEE-LOAD-BOARD/</link>
