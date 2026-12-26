@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-26T15:40:21.044737Z",
+  "syncedAt": "2026-12-26T15:45:16.495587Z",
   "orders": [
     {
       "dateTaken": "2026-12-02",
@@ -359,7 +359,7 @@
       "horses": [
         {
           "name": "MARCINKOWSKI",
-          "stallSpace": 4.5
+          "stallSpace": 6.0
         },
         {
           "name": "SHEPHERDS GRACE",
@@ -368,10 +368,14 @@
         {
           "name": "LATEST GOSSIP",
           "stallSpace": null
+        },
+        {
+          "name": "LAST CURTAIN CALL",
+          "stallSpace": null
         }
       ],
-      "stallSpace": 4.5,
-      "id": "6b2ac7a5f393"
+      "stallSpace": 6.0,
+      "id": "eace040c5b6f"
     },
     {
       "dateTaken": "2026-12-22",
