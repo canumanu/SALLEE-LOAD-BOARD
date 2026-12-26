@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-26T11:45:20.381561Z",
+  "syncedAt": "2026-12-26T11:50:20.179840Z",
   "orders": [
     {
       "dateTaken": "2026-12-02",
@@ -427,58 +427,6 @@
     },
     {
       "dateTaken": "2026-12-23",
-      "requestedDates": "SAT 12/26/26",
-      "takenBy": "HARRY",
-      "requestedBy": "",
-      "origin": "KENTUCKY ",
-      "originFarm": "TRACKSIDE",
-      "originTrainer": "L ROBSON",
-      "originTrack": "",
-      "destination": "EAST COAST",
-      "track": "BELMONT",
-      "destinationTrainer": "L ROBSON",
-      "destinationFarm": "",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "LITTLE MARTHA",
-          "stallSpace": 3.0
-        }
-      ],
-      "stallSpace": 3.0,
-      "id": "207c5369f4f0"
-    },
-    {
-      "dateTaken": "2026-12-23",
-      "requestedDates": "TBD",
-      "takenBy": "LESLEY",
-      "requestedBy": "",
-      "origin": "KENTUCKY ",
-      "originFarm": "HIGHPOINT",
-      "originTrainer": "",
-      "originTrack": "",
-      "destination": "EAST COAST",
-      "track": "BELMONT",
-      "destinationTrainer": "L RICE",
-      "destinationFarm": "",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "DIVERSIFICATION",
-          "stallSpace": 1.5
-        },
-        {
-          "name": "AMANIS MUSIC",
-          "stallSpace": 1.5
-        }
-      ],
-      "stallSpace": 3.0,
-      "id": "31cc9038b623"
-    },
-    {
-      "dateTaken": "2026-12-23",
       "requestedDates": "NEXT TRIP",
       "takenBy": "MANU",
       "requestedBy": "HARRY",
@@ -676,30 +624,6 @@
       ],
       "stallSpace": 3.0,
       "id": "d469ff0d8055"
-    },
-    {
-      "dateTaken": "2026-12-24",
-      "requestedDates": "SAT 12/26/26",
-      "takenBy": "MANU",
-      "requestedBy": "",
-      "origin": "KENTUCKY ",
-      "originFarm": "",
-      "originTrainer": "",
-      "originTrack": "WINSTAR",
-      "destination": "EAST COAST",
-      "track": "BELMONT",
-      "destinationTrainer": "A GREEN",
-      "destinationFarm": "",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "SLIGHTLY BUSY",
-          "stallSpace": 3.0
-        }
-      ],
-      "stallSpace": 3.0,
-      "id": "d5da73667ead"
     },
     {
       "dateTaken": "2026-12-24",
