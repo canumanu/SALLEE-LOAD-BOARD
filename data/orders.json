@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-27T13:15:18.528318Z",
+  "syncedAt": "2026-12-27T13:20:22.284564Z",
   "orders": [
     {
       "dateTaken": "2026-12-02",
@@ -47,11 +47,11 @@
         },
         {
           "name": "BUZZ WORD",
-          "stallSpace": null
+          "stallSpace": 1.5
         }
       ],
-      "stallSpace": 1.5,
-      "id": "b8b46279a3dd"
+      "stallSpace": 3.0,
+      "id": "eb9e98f0e41a"
     },
     {
       "dateTaken": "2026-12-08",
