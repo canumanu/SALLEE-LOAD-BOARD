@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-27T15:50:34.583963Z",
+  "syncedAt": "2026-12-27T15:55:17.595812Z",
   "orders": [
     {
       "dateTaken": "2026-12-02",
@@ -751,11 +751,11 @@
       "horses": [
         {
           "name": "1 HD",
-          "stallSpace": null
+          "stallSpace": 3.0
         }
       ],
-      "stallSpace": 0,
-      "id": "0d551eee3afd"
+      "stallSpace": 3.0,
+      "id": "0fa66ea522cd"
     },
     {
       "dateTaken": "2026-12-26",
