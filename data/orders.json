@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-27T11:30:27.385060Z",
+  "syncedAt": "2026-12-27T11:35:21.086124Z",
   "orders": [
     {
       "dateTaken": "2026-12-02",
@@ -527,11 +527,11 @@
       "horses": [
         {
           "name": "GAMBLERS TAIL",
-          "stallSpace": null
+          "stallSpace": 3.0
         }
       ],
-      "stallSpace": 0,
-      "id": "88029add6436"
+      "stallSpace": 3.0,
+      "id": "d9259c004a58"
     },
     {
       "dateTaken": "2026-12-23",
