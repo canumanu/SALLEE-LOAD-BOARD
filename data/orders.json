@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-28T20:45:19.143712Z",
+  "syncedAt": "2026-12-28T20:50:20.057591Z",
   "orders": [
     {
       "dateTaken": "2026-12-02",
@@ -27,7 +27,7 @@
     },
     {
       "dateTaken": "2026-12-07",
-      "requestedDates": "JANUARY 1-2 2027",
+      "requestedDates": "FRIDAY 1/1/27",
       "takenBy": "LESLEY",
       "requestedBy": "LEXY",
       "origin": "KENTUCKY ",
@@ -42,11 +42,11 @@
       "drivers": "",
       "horses": [
         {
-          "name": "KIND WORD",
+          "name": "DIA",
           "stallSpace": 1.5
         },
         {
-          "name": "BUZZ WORD",
+          "name": "OSLO",
           "stallSpace": 1.5
         }
       ],
@@ -338,7 +338,7 @@
       "drivers": "",
       "horses": [
         {
-          "name": "MT ELBA",
+          "name": "MOUNT ELBA",
           "stallSpace": null
         }
       ],
@@ -523,7 +523,7 @@
     },
     {
       "dateTaken": "2026-12-28",
-      "requestedDates": "JANUART 7TH 2027",
+      "requestedDates": "THURSDAY 1/7/27",
       "takenBy": "DAVID",
       "requestedBy": "",
       "origin": "SOUTH FLORIDA",
