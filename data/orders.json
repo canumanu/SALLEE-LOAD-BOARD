@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-28T20:50:20.057591Z",
+  "syncedAt": "2026-12-28T20:55:20.114536Z",
   "orders": [
     {
       "dateTaken": "2026-12-02",
@@ -339,15 +339,15 @@
       "horses": [
         {
           "name": "MOUNT ELBA",
-          "stallSpace": null
+          "stallSpace": 3.0
         }
       ],
-      "stallSpace": 0,
-      "id": "0588afaea6e1"
+      "stallSpace": 3.0,
+      "id": "d77601955b6f"
     },
     {
       "dateTaken": "2026-12-23",
-      "requestedDates": "SUNDAY 12/27/26",
+      "requestedDates": "2026-12-29",
       "takenBy": "DAVID",
       "requestedBy": "",
       "origin": "SOUTH FLORIDA",
