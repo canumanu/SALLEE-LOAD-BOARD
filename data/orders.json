@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-28T19:10:19.590450Z",
+  "syncedAt": "2026-12-28T19:15:36.767926Z",
   "orders": [
     {
       "dateTaken": "2026-12-02",
@@ -172,54 +172,6 @@
       ],
       "stallSpace": 3.0,
       "id": "3cf8f95d1a64"
-    },
-    {
-      "dateTaken": "2026-12-21",
-      "requestedDates": "NEXT AVAILABLE",
-      "takenBy": "BEN",
-      "requestedBy": "MONKA MCGOEY",
-      "origin": "TAMPA",
-      "originFarm": "",
-      "originTrainer": "K MCGOEY",
-      "originTrack": "TAMPA BAY",
-      "destination": "LOUISIANA",
-      "track": "FAIRGROUNDS",
-      "destinationTrainer": "TBA ",
-      "destinationFarm": "",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "TIKTIKTIK BOOM",
-          "stallSpace": 1.5
-        }
-      ],
-      "stallSpace": 1.5,
-      "id": "db2fa88f66e3"
-    },
-    {
-      "dateTaken": "2026-12-21",
-      "requestedDates": "NEXT TRIP",
-      "takenBy": "BEN",
-      "requestedBy": "JEFF",
-      "origin": "SOUTH FLORIDA",
-      "originFarm": "",
-      "originTrainer": "R MINQUET",
-      "originTrack": "GULFSTREAM PARK",
-      "destination": "LOUISIANA",
-      "track": "FAIRGROUNDS",
-      "destinationTrainer": "P WEST",
-      "destinationFarm": "",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "MAXY MISS",
-          "stallSpace": 3.0
-        }
-      ],
-      "stallSpace": 3.0,
-      "id": "4e2725274210"
     },
     {
       "dateTaken": "2026-12-21",
