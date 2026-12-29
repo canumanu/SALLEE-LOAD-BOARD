@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-29T17:50:20.902354Z",
+  "syncedAt": "2026-12-29T17:55:20.810667Z",
   "orders": [
     {
       "dateTaken": "2026-12-02",
@@ -148,30 +148,6 @@
       ],
       "stallSpace": 3.0,
       "id": "bcf8c2be614e"
-    },
-    {
-      "dateTaken": "2026-12-21",
-      "requestedDates": "NEXT TRIP",
-      "takenBy": "FAYE",
-      "requestedBy": "DAVID ",
-      "origin": "OCALA",
-      "originFarm": "VICTORIAM",
-      "originTrainer": "",
-      "originTrack": "",
-      "destination": "KENTUCKY ",
-      "track": "",
-      "destinationTrainer": "",
-      "destinationFarm": "UPSON DOWNS",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "DONNAMARY",
-          "stallSpace": 3.0
-        }
-      ],
-      "stallSpace": 3.0,
-      "id": "3cf8f95d1a64"
     },
     {
       "dateTaken": "2026-12-21",
@@ -344,30 +320,6 @@
       ],
       "stallSpace": 3.0,
       "id": "d77601955b6f"
-    },
-    {
-      "dateTaken": "2026-12-23",
-      "requestedDates": "2026-12-29",
-      "takenBy": "DAVID",
-      "requestedBy": "",
-      "origin": "SOUTH FLORIDA",
-      "originFarm": "ROOD & RIDDLE WELLINGTON",
-      "originTrainer": "",
-      "originTrack": "",
-      "destination": "TENNESSEE",
-      "track": "",
-      "destinationTrainer": "",
-      "destinationFarm": "UNIVERSITY OF TEN VET CLINIC",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "JOLENE",
-          "stallSpace": 3.0
-        }
-      ],
-      "stallSpace": 3.0,
-      "id": "2acaaa30bf99"
     },
     {
       "dateTaken": "2026-12-24",
