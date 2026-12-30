@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-30T13:00:26.679987Z",
+  "syncedAt": "2026-12-30T13:05:17.380752Z",
   "orders": [
     {
       "dateTaken": "2026-12-02",
@@ -298,30 +298,6 @@
       "id": "bac2dab0d481"
     },
     {
-      "dateTaken": "2026-12-23",
-      "requestedDates": "NEXT TRIP",
-      "takenBy": "LESLEY ",
-      "requestedBy": "JOHN GASPER",
-      "origin": "KENTUCKY ",
-      "originFarm": "",
-      "originTrainer": "",
-      "originTrack": "SILVER SPRINGS",
-      "destination": "OAKLAWN",
-      "track": "OAKLAWN",
-      "destinationTrainer": "L SCHULTZ",
-      "destinationFarm": "",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "MOUNT ELBA",
-          "stallSpace": 3.0
-        }
-      ],
-      "stallSpace": 3.0,
-      "id": "d77601955b6f"
-    },
-    {
       "dateTaken": "2026-12-24",
       "requestedDates": "NEXT TRIP ",
       "takenBy": "DAVID",
@@ -344,62 +320,6 @@
       ],
       "stallSpace": 0,
       "id": "de70ad78eaa2"
-    },
-    {
-      "dateTaken": "2026-12-26",
-      "requestedDates": "WED 12/30",
-      "takenBy": "MANU",
-      "requestedBy": "",
-      "origin": "KENTUCKY ",
-      "originFarm": "SHANTERRA",
-      "originTrainer": "",
-      "originTrack": "",
-      "destination": "OAKLAWN",
-      "track": "OAKLAWN",
-      "destinationTrainer": "R MOQUETT",
-      "destinationFarm": "",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "HYMN",
-          "stallSpace": 9.0
-        },
-        {
-          "name": "STELLENBOSCH",
-          "stallSpace": null
-        },
-        {
-          "name": "SILVER SYNDICATE",
-          "stallSpace": null
-        }
-      ],
-      "stallSpace": 9.0,
-      "id": "9a550a7c9cde"
-    },
-    {
-      "dateTaken": "2026-12-26",
-      "requestedDates": "WED 12/30",
-      "takenBy": "SCOTT H",
-      "requestedBy": "",
-      "origin": "KENTUCKY ",
-      "originFarm": "",
-      "originTrainer": "K MCPEEK",
-      "originTrack": "KEENELAND",
-      "destination": "OAKLAWN",
-      "track": "OAKLAWN",
-      "destinationTrainer": "K MCPEEK",
-      "destinationFarm": "",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "PONY",
-          "stallSpace": 1.5
-        }
-      ],
-      "stallSpace": 1.5,
-      "id": "bcbe54b9ad8d"
     },
     {
       "dateTaken": "2026-12-27",
@@ -426,30 +346,6 @@
       "id": "f772b95664fb"
     },
     {
-      "dateTaken": "2026-12-27",
-      "requestedDates": "WED 12/30/26",
-      "takenBy": "MANU",
-      "requestedBy": "WHIT",
-      "origin": "KENTUCKY ",
-      "originFarm": "",
-      "originTrainer": "W BECKMAN",
-      "originTrack": "TURFWAY",
-      "destination": "SOUTH FLORIDA",
-      "track": "PAYSON PARK",
-      "destinationTrainer": "W BECKMAN",
-      "destinationFarm": "",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "SISTER JEAN",
-          "stallSpace": 3.0
-        }
-      ],
-      "stallSpace": 3.0,
-      "id": "bc656b856b27"
-    },
-    {
       "dateTaken": "2026-12-28",
       "requestedDates": "TUESDAY 12/30/26",
       "takenBy": "DAVID",
@@ -472,30 +368,6 @@
       ],
       "stallSpace": 3.0,
       "id": "8219a966d94d"
-    },
-    {
-      "dateTaken": "2026-12-28",
-      "requestedDates": "WED 12/30",
-      "takenBy": "LESLEY ",
-      "requestedBy": "",
-      "origin": "KENTUCKY ",
-      "originFarm": "KATIERICH",
-      "originTrainer": "",
-      "originTrack": "",
-      "destination": "SOUTH FLORIDA",
-      "track": "PALM MEADOWS",
-      "destinationTrainer": "N TOMLINSON",
-      "destinationFarm": "",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "CAPELLA CARMINA",
-          "stallSpace": 1.5
-        }
-      ],
-      "stallSpace": 1.5,
-      "id": "93ea4ed52c77"
     },
     {
       "dateTaken": "2026-12-28",
@@ -614,12 +486,12 @@
       "drivers": "",
       "horses": [
         {
-          "name": "1 HD",
-          "stallSpace": null
+          "name": "SPINNING WHEEL 25",
+          "stallSpace": 1.5
         }
       ],
-      "stallSpace": 0,
-      "id": "a0cfce2ed947"
+      "stallSpace": 1.5,
+      "id": "b9641cce65ce"
     },
     {
       "dateTaken": "2026-12-29",
