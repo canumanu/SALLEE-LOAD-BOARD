@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-30T17:10:20.245852Z",
+  "syncedAt": "2026-12-30T17:15:21.109075Z",
   "orders": [
     {
       "dateTaken": "2026-12-02",
@@ -338,7 +338,7 @@
       "drivers": "",
       "horses": [
         {
-          "name": "GLORIOUS BOY?",
+          "name": "GLORIOUS BOY",
           "stallSpace": 1.5
         }
       ],
