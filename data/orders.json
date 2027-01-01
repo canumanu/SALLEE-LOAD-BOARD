@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2027-01-01T13:00:22.501235Z",
+  "syncedAt": "2027-01-01T13:05:13.843453Z",
   "orders": [
     {
       "dateTaken": "2026-12-02",
@@ -24,34 +24,6 @@
       ],
       "stallSpace": 3.0,
       "id": "baeb1d7a6e63"
-    },
-    {
-      "dateTaken": "2026-12-07",
-      "requestedDates": "FRIDAY 1/1/27",
-      "takenBy": "LESLEY",
-      "requestedBy": "LEXY",
-      "origin": "KENTUCKY ",
-      "originFarm": "MAPLE LANE FARM",
-      "originTrainer": "",
-      "originTrack": "",
-      "destination": "OCALA",
-      "track": "",
-      "destinationTrainer": "",
-      "destinationFarm": "LEXY JOHNSON",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "DIA",
-          "stallSpace": 1.5
-        },
-        {
-          "name": "OSLO",
-          "stallSpace": 1.5
-        }
-      ],
-      "stallSpace": 3.0,
-      "id": "eb9e98f0e41a"
     },
     {
       "dateTaken": "2026-12-08",
@@ -175,34 +147,6 @@
     },
     {
       "dateTaken": "2026-12-22",
-      "requestedDates": "NEXT TRIP",
-      "takenBy": "PHIL",
-      "requestedBy": "",
-      "origin": "KENTUCKY ",
-      "originFarm": "HIGHPOINT",
-      "originTrainer": "",
-      "originTrack": "",
-      "destination": "EAST COAST",
-      "track": "BELMONT",
-      "destinationTrainer": "L RICE",
-      "destinationFarm": "",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "MIZZOU",
-          "stallSpace": 1.5
-        },
-        {
-          "name": "LOLIMO",
-          "stallSpace": 1.5
-        }
-      ],
-      "stallSpace": 3.0,
-      "id": "353c14e4b853"
-    },
-    {
-      "dateTaken": "2026-12-22",
       "requestedDates": "THURSDAY 1/7/27",
       "takenBy": "DAVID",
       "requestedBy": "",
@@ -250,54 +194,6 @@
       "id": "de70ad78eaa2"
     },
     {
-      "dateTaken": "2026-12-27",
-      "requestedDates": "NEXT TRIP ",
-      "takenBy": "TIMMY",
-      "requestedBy": "",
-      "origin": "KENTUCKY ",
-      "originFarm": "",
-      "originTrainer": "C MARTIN",
-      "originTrack": "TURFWAY",
-      "destination": "EAST COAST",
-      "track": "BELMONT",
-      "destinationTrainer": "C MARTIN",
-      "destinationFarm": "",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "GLORIOUS BOY",
-          "stallSpace": 1.5
-        }
-      ],
-      "stallSpace": 1.5,
-      "id": "f772b95664fb"
-    },
-    {
-      "dateTaken": "2026-12-28",
-      "requestedDates": "TUESDAY 12/30/26",
-      "takenBy": "DAVID",
-      "requestedBy": "",
-      "origin": "SOUTH FLORIDA",
-      "originFarm": "",
-      "originTrainer": "M CASSE",
-      "originTrack": "PALM MEADOWS",
-      "destination": "EAST COAST",
-      "track": "BELMONT",
-      "destinationTrainer": "M CASSE",
-      "destinationFarm": "",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "CHAPMAN",
-          "stallSpace": 3.0
-        }
-      ],
-      "stallSpace": 3.0,
-      "id": "8219a966d94d"
-    },
-    {
       "dateTaken": "2026-12-28",
       "requestedDates": "THURSDAY 1/7/27",
       "takenBy": "DAVID",
@@ -320,54 +216,6 @@
       ],
       "stallSpace": 0,
       "id": "33a852ab0486"
-    },
-    {
-      "dateTaken": "2026-12-28",
-      "requestedDates": "FRIDAY 1/1/27",
-      "takenBy": "ALEXXIS",
-      "requestedBy": "EMILY",
-      "origin": "KENTUCKY ",
-      "originFarm": "TAYLOR MADE ",
-      "originTrainer": "",
-      "originTrack": "",
-      "destination": "OCALA",
-      "track": "",
-      "destinationTrainer": "",
-      "destinationFarm": "CASSE TC",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "ACCLIMATION STAR",
-          "stallSpace": 3.0
-        }
-      ],
-      "stallSpace": 3.0,
-      "id": "88fecddd2ad1"
-    },
-    {
-      "dateTaken": "2026-12-28",
-      "requestedDates": "FRIDAY 1/1/27",
-      "takenBy": "LESLEY ",
-      "requestedBy": "THERESA",
-      "origin": "KENTUCKY ",
-      "originFarm": "STONE FARM",
-      "originTrainer": "",
-      "originTrack": "",
-      "destination": "OCALA",
-      "track": "",
-      "destinationTrainer": "",
-      "destinationFarm": "OCALA STUD",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "QUEEN MAEVE",
-          "stallSpace": 3.0
-        }
-      ],
-      "stallSpace": 3.0,
-      "id": "ca67a8ae2052"
     },
     {
       "dateTaken": "2026-12-29",
@@ -399,54 +247,6 @@
     },
     {
       "dateTaken": "2026-12-29",
-      "requestedDates": "NEXT TRIP ",
-      "takenBy": "JASON",
-      "requestedBy": "",
-      "origin": "KENTUCKY ",
-      "originFarm": "SHAWNEE FARM",
-      "originTrainer": "",
-      "originTrack": "",
-      "destination": "OCALA",
-      "track": "",
-      "destinationTrainer": "",
-      "destinationFarm": "SUSAN MONTAYNE",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "SPINNING WHEEL 25",
-          "stallSpace": 1.5
-        }
-      ],
-      "stallSpace": 1.5,
-      "id": "b9641cce65ce"
-    },
-    {
-      "dateTaken": "2026-12-29",
-      "requestedDates": "NEXT TRIP ",
-      "takenBy": "ALEXXIS",
-      "requestedBy": "DES",
-      "origin": "KENTUCKY ",
-      "originFarm": "DELL RIDGE",
-      "originTrainer": "",
-      "originTrack": "",
-      "destination": "OCALA",
-      "track": "",
-      "destinationTrainer": "",
-      "destinationFarm": "BRIDLEWOOD",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "FAIR PRACTICE",
-          "stallSpace": 3.0
-        }
-      ],
-      "stallSpace": 3.0,
-      "id": "e98b7d835d0d"
-    },
-    {
-      "dateTaken": "2026-12-29",
       "requestedDates": "AFTER 1/3/27",
       "takenBy": "SANDY",
       "requestedBy": "",
@@ -468,34 +268,6 @@
       ],
       "stallSpace": 3.0,
       "id": "2104a92288e4"
-    },
-    {
-      "dateTaken": "2026-12-29",
-      "requestedDates": "FRIDAY 1/1/27",
-      "takenBy": "HARRY",
-      "requestedBy": "",
-      "origin": "KENTUCKY ",
-      "originFarm": "SHADOWLAWN",
-      "originTrainer": "",
-      "originTrack": "",
-      "destination": "OCALA",
-      "track": "",
-      "destinationTrainer": "",
-      "destinationFarm": "CASSE TC",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "LIZANNA",
-          "stallSpace": 6.0
-        },
-        {
-          "name": "ELUSIVE BUTTERFLY",
-          "stallSpace": null
-        }
-      ],
-      "stallSpace": 6.0,
-      "id": "a509add23703"
     },
     {
       "dateTaken": "2026-12-30",
