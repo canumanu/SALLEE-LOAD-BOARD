@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2027-01-01T12:55:13.319270Z",
+  "syncedAt": "2027-01-01T13:00:22.501235Z",
   "orders": [
     {
       "dateTaken": "2026-12-02",
@@ -172,78 +172,6 @@
       ],
       "stallSpace": 3.0,
       "id": "7a286f6c5542"
-    },
-    {
-      "dateTaken": "2026-12-22",
-      "requestedDates": "NEXT TRIP",
-      "takenBy": "SCOTT",
-      "requestedBy": "ALAN",
-      "origin": "FAIRGROUNDS",
-      "originFarm": "",
-      "originTrainer": "M CASSE",
-      "originTrack": "",
-      "destination": "OAKLAWN",
-      "track": "",
-      "destinationTrainer": "M CASSE",
-      "destinationFarm": "",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "1 HD",
-          "stallSpace": 3.0
-        }
-      ],
-      "stallSpace": 3.0,
-      "id": "5224ed2faeac"
-    },
-    {
-      "dateTaken": "2026-12-22",
-      "requestedDates": "NEXT TRIP",
-      "takenBy": "SCOTT",
-      "requestedBy": "ALAN",
-      "origin": "OAKLAWN",
-      "originFarm": "",
-      "originTrainer": "M CASSE",
-      "originTrack": "",
-      "destination": "LOUISIANA",
-      "track": "FAIRGROUNDS",
-      "destinationTrainer": "M CASSE",
-      "destinationFarm": "",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "1 HD",
-          "stallSpace": 3.0
-        }
-      ],
-      "stallSpace": 3.0,
-      "id": "f666c7ae639c"
-    },
-    {
-      "dateTaken": "2026-12-22",
-      "requestedDates": "NEXT TRIP",
-      "takenBy": "SCOTT",
-      "requestedBy": "ALAN",
-      "origin": "FAIRGROUNDS",
-      "originFarm": "",
-      "originTrainer": "M CASSE",
-      "originTrack": "",
-      "destination": "OCALA",
-      "track": "",
-      "destinationTrainer": "",
-      "destinationFarm": "CASSE TC",
-      "tripDate": "",
-      "drivers": "",
-      "horses": [
-        {
-          "name": "2 HD",
-          "stallSpace": 6.0
-        }
-      ],
-      "stallSpace": 6.0,
-      "id": "3ad82565fadb"
     },
     {
       "dateTaken": "2026-12-22",
