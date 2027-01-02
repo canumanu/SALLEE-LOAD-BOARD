@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2027-01-02T11:45:15.936124Z",
+  "syncedAt": "2027-01-02T11:50:14.760695Z",
   "orders": [
     {
       "dateTaken": "2026-12-02",
@@ -235,15 +235,15 @@
       "horses": [
         {
           "name": "NITRO TAP",
-          "stallSpace": null
+          "stallSpace": 3.0
         },
         {
           "name": "SHRED THE GNAR",
           "stallSpace": null
         }
       ],
-      "stallSpace": 0,
-      "id": "6a747697f6f3"
+      "stallSpace": 3.0,
+      "id": "c242c8a839db"
     },
     {
       "dateTaken": "2026-12-29",
@@ -407,11 +407,11 @@
       "horses": [
         {
           "name": "2 HD",
-          "stallSpace": null
+          "stallSpace": 6.0
         }
       ],
-      "stallSpace": 0,
-      "id": "cb7f985b1927"
+      "stallSpace": 6.0,
+      "id": "b2933e6b35d1"
     },
     {
       "dateTaken": "2027-01-01",
@@ -431,11 +431,11 @@
       "horses": [
         {
           "name": "1 HD",
-          "stallSpace": null
+          "stallSpace": 3.0
         }
       ],
-      "stallSpace": 0,
-      "id": "c1a9416e95a7"
+      "stallSpace": 3.0,
+      "id": "2db0188dab91"
     },
     {
       "id": "sp-20",
